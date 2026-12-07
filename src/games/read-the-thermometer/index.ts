@@ -1,0 +1,1 @@
+export { ReadTheThermometerGame } from "./ReadTheThermometerGame";

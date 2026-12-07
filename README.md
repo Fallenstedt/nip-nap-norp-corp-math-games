@@ -1,0 +1,273 @@
+# Nip Nap Norp Corp Math Games
+
+A small Next.js site of basic math games for kids. It can be installed as a Progressive Web App (PWA).
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+| Command          | What it does                              |
+| ---------------- | ----------------------------------------- |
+| `npm run dev`    | Start the dev server                      |
+| `npm run build`  | Production build                          |
+| `npm run lint`   | ESLint (including the import-cycle check) |
+| `npm test`       | Run the unit tests once (Vitest)          |
+| `npm run test:watch` | Run tests in watch mode               |
+
+## Project structure
+
+```
+src/
+  app/
+    layout.tsx            Root layout: header, footer, metadata, theme colour
+    page.tsx              Home page
+    manifest.ts           PWA web app manifest (served at /manifest.webmanifest)
+    not-found.tsx         404 page
+    games/
+      page.tsx            List of all games
+      [slug]/page.tsx     Individual game page (static per game)
+  games/
+    index.ts              Maps game slugs to their components
+    mystery-number/       The Mystery Number game (see below)
+    skip-counting/        Skip Counting
+    make-ten/             Make 10
+    odd-or-even/          Odd or Even
+    coin-counter/         Coin Counter
+    what-time/            What Time Is It?
+    read-the-thermometer/ Read the Thermometer
+    value-blocks/         Value Blocks
+  components/             Shared UI (SiteHeader, SiteFooter, GameCard, GameGrid,
+                          NumberPad and ChoiceTile used by the games)
+    game/                 Building blocks for games (see "Shared game pieces")
+    ui/                   shadcn/ui components (button, card, badge, progress)
+  lib/
+    games.ts              Game registry (metadata only) — add new games here
+    site.ts               Site name, brand colours, logo path, description
+    splash-screens.json   iOS screen sizes that get a launch screen
+    utils.ts              cn() class-name helper used by shadcn components
+    celebrate.ts          Confetti celebrations (wraps canvas-confetti)
+    quiz.ts               Shared one-question-at-a-time round reducer
+    random.ts             randomInt / pick / shuffle / uniqueItems
+public/
+  icons/logo.jpg          The logo — the source for every icon below
+  icons/                  Round logo, PWA icons and Apple touch icon (generated)
+  splash/                 iOS launch screens (generated)
+scripts/make-icons.mjs    Makes the icons, favicon and launch screens from the logo
+```
+
+## UI components (shadcn/ui)
+
+The project uses [shadcn/ui](https://ui.shadcn.com) (`new-york` style, Radix primitives, Lucide icons). Components live in `src/components/ui/` and are ours to edit.
+
+Add more with:
+
+```bash
+npx shadcn@latest add dialog
+```
+
+The theme (colours, radius) is in `src/app/globals.css`. `--primary` (deep teal) and `--background` (cream) match `themeColor` and `backgroundColor` in `src/lib/site.ts`, so change them together.
+
+## Branding
+
+The colours come from the logo (`public/icons/logo.jpg`) and are Tailwind colours too:
+
+| Colour     | Class prefix      | Hex       | Used for                                       |
+| ---------- | ----------------- | --------- | ---------------------------------------------- |
+| Teal       | `brand-teal`      | `#3cbece` | Focus rings, confetti; `--primary` is a darker teal (`#007889`) so white text on it is readable |
+| Sunshine   | `brand-sunshine`  | `#f9cb5b` | Header stripe, hero border                      |
+| Cream      | `brand-cream`     | `#fff5d1` | Hero background; the page is a lighter cream (`#fff9e5`) |
+| Coral      | `brand-coral`     | `#ed553e` | Highlights (large text only — it's too light for small text) |
+| Pink       | `brand-pink`      | `#e27f82` | Confetti                                       |
+
+After changing the logo, remake the icons, favicon and launch screens:
+
+```bash
+node scripts/make-icons.mjs
+```
+
+## Celebrations
+
+`src/lib/celebrate.ts` wraps [canvas-confetti](https://github.com/catdad/canvas-confetti) with presets in the site's colours. Call it from client components (e.g. in an event handler):
+
+```ts
+import { celebrate, stopCelebrations } from "@/lib/celebrate";
+
+celebrate();                              // "correct" — quick pop
+celebrate("correct", { from: buttonEl }); // burst from an element
+celebrate("streak");                      // two-sided burst
+celebrate("win");                         // big finish
+const stop = celebrate("fireworks", { durationMs: 4000 });
+celebrate("emoji", { emoji: ["⭐", "🎉"] });
+const stopParty = celebrate("party");     // win + fireworks + emoji waves (4s)
+stopCelebrations();                       // stop everything and clear the screen
+```
+
+The library loads lazily on first use, does nothing on the server, and is skipped for users with "reduce motion" turned on. `celebrateCustom(options)` passes raw canvas-confetti options through.
+
+## Code structure
+
+Imports only flow one way, and ESLint (`import/no-cycle`) fails the lint if a cycle sneaks in:
+
+```
+app/  ──▶  games/index.ts  ──▶  games/<game>/  ──▶  components/ui, lib/
+  └────────────────────────────────────────────────▶  lib/
+```
+
+- `src/lib/` and `src/components/ui/` never import from `src/games/` or `src/app/`.
+- Games never import each other.
+- Inside a game: `components/ ──▶ logic/`. The `logic/` folder is plain TypeScript (no React), so it's easy to test.
+
+## Games
+
+### Mystery Number (`src/games/mystery-number/`)
+
+One number in `x ○ y = z` is hidden; the player finds it. Pick + − × ÷ and a level, then play a round of 10.
+
+```
+mystery-number/
+  index.ts                Public export (MysteryNumberGame)
+  MysteryNumberGame.tsx   Switches between setup → play → results
+  logic/                  Pure TypeScript, unit-tested
+    types.ts              Shared types
+    config.ts             Levels, round length, tries — tweak the game here
+    questions.ts          Question generation + answer checking
+    round.ts              Round state machine (reducer for useReducer)
+    *.test.ts
+  components/
+    SetupScreen.tsx       Choose operation + level
+    PlayScreen.tsx        Equation, number pad, feedback, progress
+    Equation.tsx          `x ○ y = z` with the mystery box
+    ResultsScreen.tsx     Score, stars, problems to review
+    styles.ts             Colours/emoji per operation and level
+```
+
+Rules:
+
+- **Levels:** Level 1 is 1–10, Level 2 is 1–20, Level 3 is 1–100 (`logic/config.ts`). For + and × the two numbers being combined come from the range. − and ÷ are built backwards from + and × (e.g. `(a × b) ÷ b = a`), so answers are always whole numbers.
+- **Tries:** a wrong answer gets "try again"; after 2 wrong tries the answer is shown and the game moves on.
+- **Celebrations:** small confetti for each correct answer, and a `party` (confetti, fireworks and waves of emoji) at the end of every round; a perfect round gets a longer one and a trophy.
+- Works with taps or a physical keyboard (digits, Backspace, Esc to clear, Enter to check/next).
+
+### Skip Counting (`src/games/skip-counting/`)
+
+Pick a number from 1 to 12 and count by it to its 11th multiple: 2, 4, 6, … 22. Each number is typed in order and fills a path of spots, six to a row.
+
+```
+skip-counting/
+  index.ts                Public export (SkipCountingGame)
+  SkipCountingGame.tsx    Switches between setup → play → results
+  logic/                  Pure TypeScript, unit-tested
+    types.ts              Shared types
+    config.ts             Count-by choices, how far to count, tries — tweak the game here
+    sequence.ts           The numbers to count
+    round.ts              Round state machine (reducer for useReducer)
+    *.test.ts
+  components/
+    SetupScreen.tsx       Choose the number
+    PlayScreen.tsx        Number path, number pad, feedback, progress
+    NumberTrack.tsx       The path of counted / current / upcoming spots
+    ResultsScreen.tsx     Party, the full count coloured by how each went
+    styles.ts             Colours per outcome
+```
+
+Rules:
+
+- **No levels:** every round counts 11 numbers, e.g. 2 → 22 or 12 → 132 (`STEPS` in `logic/config.ts`).
+- **Tries:** a wrong answer gets a hint ("What's 8 + 2?"); after 2 wrong tries the number is shown and the count carries on. A right answer moves straight to the next spot.
+- **Celebrations:** a small confetti pop for each right answer, and a `party` (confetti, fireworks and waves of emoji) at the end of every round; a perfect round gets a longer one and a trophy.
+- Works with taps or a physical keyboard (digits, Backspace, Esc to clear, Enter to check).
+
+### Make 10 (`src/games/make-ten/`)
+
+`7 + ? = 10`: find the partner that makes 10, 20 or 100 (chosen on setup). The target is drawn as ten-frames (10, 20) or a hundred square (100) with the known part filled in, so the empty squares are the answer. Make 100 uses multiples of 5.
+
+### Odd or Even (`src/games/odd-or-even/`)
+
+Tap Odd or Even (or press O / E). Level 1 (1–10) and Level 2 (1–20) show the number as dots in pairs; an odd number has one dot left over. Level 3 (10–999) has no dots. With only two choices, one wrong pick shows the answer. Right answers move on by themselves, and a streak shows from 3 in a row.
+
+### Coin Counter (`src/games/coin-counter/`)
+
+Add up a handful of US coins, laid out biggest first, and type the total in cents. Level 1: nickels and pennies (up to 30¢). Level 2: adds dimes (up to 70¢). Level 3: adds quarters (up to 99¢). After a wrong try, the running total appears under each coin.
+
+### What Time Is It? (`src/games/what-time/`)
+
+Read an analog clock and pick the time from 4 choices (or press 1–4). Level 1: o'clock. Level 2: quarter past, half past, quarter to. Level 3: 5-minute steps. Wrong choices are the mistakes kids really make (the hour next door, or the hands swapped). Answers are also said in words ("quarter to 4").
+
+## Shared game pieces
+
+Make 10, Odd or Even, Coin Counter and What Time Is It? are built from shared parts, so a new one-question-at-a-time game is mostly its question logic and its picture:
+
+- `lib/quiz.ts`: the round reducer. Answers are typed (number pad) or picked (choices); it handles tries, revealing the answer, and outcomes.
+- `components/game/GameFlow.tsx`: the setup → play → results screens.
+- `components/game/PlayLayout.tsx`, `RoundHeader.tsx`, `AnswerBox.tsx`, `ChoiceButton.tsx`, `QuizActionButton.tsx`: the play screen.
+- `components/game/LevelSetup.tsx` and `levels.ts`: a Level 1 / 2 / 3 setup screen. Players see "Level 1–3"; in code the ids are still `easy` / `medium` / `hard`. `LevelNumber.tsx` draws the numeral like the logo's digits (blue 1, pink 2, green 3), and `LevelLabel` shows "Level 2" in a round's header.
+- `components/game/RoundResults.tsx`: the results screen with the party and "Let's remember these".
+- `components/game/hooks.ts`: keyboard handling and the confetti pop for right answers.
+
+Mystery Number and Skip Counting still have their own versions of these.
+
+### Read the Thermometer (`src/games/read-the-thermometer/`)
+
+A thermometer shows a temperature; the player types it. Each line stands for 2 degrees, and only some lines have numbers, so the player counts up by 2s from the number below the red line. Design notes: [docs/games/read-the-thermometer.md](docs/games/read-the-thermometer.md).
+
+```
+read-the-thermometer/
+  ReadTheThermometerGame.tsx  GameFlow + LevelSetup + RoundResults
+  logic/
+    config.ts                 Levels, degrees per line, unit — tweak the game here
+    questions.ts              Round generation, count-up steps, wrong-answer kinds
+  components/
+    PlayScreen.tsx            Thermometer, answer box, number pad, hints
+    Thermometer.tsx           The SVG (no game logic)
+```
+
+Rules:
+
+- **Levels:** Level 1 is 0–50° and Level 2 is 0–100°, with a number every 10°; Level 3 is 0–100° with a number only every 20° (longer lines still mark each 10°).
+- Answers are always on a line (even numbers), never at the very top or bottom, and at most 2 per round sit right on a number.
+- **Tries:** 2. Hints spot an odd answer ("each line is 2 degrees") and an answer one line off. A reveal lights up the lines counted from the number below.
+
+### Value Blocks (`src/games/value-blocks/`)
+
+Hundreds (10×10 squares), tens (rods) and ones (cubes) are shown; the player writes them as a sum, box by box: `200 + 30 + 4 = 234`. Design notes: [docs/games/value-blocks.md](docs/games/value-blocks.md).
+
+```
+value-blocks/
+  ValueBlocksGame.tsx     GameFlow + LevelSetup + RoundResults
+  logic/
+    config.ts             Levels, place values, timings — tweak the game here
+    questions.ts          Round generation, answers per box
+    boxes.ts              Flat box list ↔ question/box, outcome per question
+    hints.ts              Prompts, hints and reveals for each box
+  components/
+    PlayScreen.tsx        Blocks, sum row, number pad
+    Blocks.tsx            The block picture
+    SumRow.tsx            [ ] + [ ] + [ ] = [ ]
+    styles.ts             Colour per place
+```
+
+Rules:
+
+- **Levels:** Level 1 is tens and ones; Level 2 is 1–3 hundreds plus tens and ones; Level 3 goes up to 999 with the blocks mixed up, and some questions have an empty group (`500 + 6 = 506`, no box for it).
+- Each box is one answer in the shared `lib/quiz` reducer (the round is one flat list of boxes); a question scores as its worst box, so the results are out of 10.
+- **Tries:** 2 per box. A right box moves on by itself; a finished sum waits for Next. Hints spot typing the count instead of the value ("There are 2 hundreds. What are 2 hundreds worth?") and answers one block off.
+
+## Adding a game
+
+1. Add an entry to `src/lib/games.ts`.
+2. Build it in `src/games/<slug>/` with an `index.ts` that exports the component (a client component with `"use client"`).
+3. Map the slug to the component in `src/games/index.ts` and set the game's `status` to `"ready"`.
+
+## Installing as an app (PWA)
+
+`src/app/manifest.ts` and the icons make the site installable. When the installed app opens, it shows the logo on cream as its launch screen: Android builds this from the manifest (`background_color` and the 512 px icon); iOS uses the startup images in `public/splash/`, listed in `src/app/layout.tsx`.
+
+- **Chrome / Edge (desktop or Android):** use the install icon in the address bar or "Add to Home screen".
+- **iOS Safari:** Share → "Add to Home Screen".
+
+Installation needs HTTPS (or `localhost`). Offline play would need a service worker, which isn't added yet.

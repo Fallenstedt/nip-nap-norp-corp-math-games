@@ -1,0 +1,63 @@
+import { Fragment, useLayoutEffect, useState, type ReactNode } from "react";
+
+type Screen<R> = { name: "setup" } | { name: "play" } | { name: "results"; result: R };
+
+type GameFlowProps<S, R> = {
+  defaultSettings: S;
+  /** Leave out for a game with nothing to pick: it starts straight on a round. */
+  setup?: (initial: S, onStart: (settings: S) => void) => ReactNode;
+  /** Rendered fresh for every round. */
+  play: (settings: S, onFinish: (result: R) => void, onQuit: () => void) => ReactNode;
+  results: (settings: S, result: R, onPlayAgain: () => void, onChangeGame: () => void) => ReactNode;
+};
+
+/**
+ * The setup → play → results flow every game uses. `S` is the game's
+ * settings and `R` is whatever its play screen hands to its results screen.
+ * Without `setup`, quitting a round starts a new one.
+ */
+export function GameFlow<S, R>({ defaultSettings, setup, play, results }: GameFlowProps<S, R>) {
+  const firstScreen: Screen<R> = setup ? { name: "setup" } : { name: "play" };
+  const [settings, setSettings] = useState(defaultSettings);
+  const [screen, setScreen] = useState<Screen<R>>(firstScreen);
+  const [round, setRound] = useState(0);
+
+  // With Cache Components, Next.js hides the page with <Activity> on navigation
+  // instead of unmounting it, so state would survive leaving and coming back.
+  // Start over when hidden (the last-chosen settings stay as defaults).
+  useLayoutEffect(() => {
+    return () => {
+      setScreen(firstScreen);
+      setRound((n) => n + 1);
+    };
+    // Only on hide: `firstScreen` never changes kind for a given game.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function show(next: Screen<R>) {
+    setScreen(next);
+    window.scrollTo({ top: 0 });
+  }
+
+  function startRound(next: S = settings) {
+    setSettings(next);
+    setRound((n) => n + 1);
+    show({ name: "play" });
+  }
+
+  const toSetup = () => (setup ? show({ name: "setup" }) : startRound());
+
+  switch (screen.name) {
+    case "setup":
+      return setup?.(settings, startRound);
+    case "play":
+      // A new key gives a fresh round (new questions, reset state).
+      return (
+        <Fragment key={round}>
+          {play(settings, (result) => show({ name: "results", result }), toSetup)}
+        </Fragment>
+      );
+    case "results":
+      return results(settings, screen.result, () => startRound(), toSetup);
+  }
+}
