@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useState, type ReactNode } from "react";
+import { Fragment, useLayoutEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 
 type Screen<R> = { name: "setup" } | { name: "play" } | { name: "results"; result: R };
 
@@ -21,6 +21,7 @@ export function GameFlow<S, R>({ defaultSettings, setup, play, results }: GameFl
   const [settings, setSettings] = useState(defaultSettings);
   const [screen, setScreen] = useState<Screen<R>>(firstScreen);
   const [round, setRound] = useState(0);
+  const inBrowser = useInBrowser();
 
   // With Cache Components, Next.js hides the page with <Activity> on navigation
   // instead of unmounting it, so state would survive leaving and coming back.
@@ -51,6 +52,10 @@ export function GameFlow<S, R>({ defaultSettings, setup, play, results }: GameFl
     case "setup":
       return setup?.(settings, startRound);
     case "play":
+      // Rounds are random, so only make one in the browser. Otherwise a game
+      // that starts straight on a round fails the build (Math.random() while
+      // prerendering) and its questions would change on hydration.
+      if (!inBrowser) return null;
       // A new key gives a fresh round (new questions, reset state).
       return (
         <Fragment key={round}>
@@ -60,4 +65,15 @@ export function GameFlow<S, R>({ defaultSettings, setup, play, results }: GameFl
     case "results":
       return results(settings, screen.result, () => startRound(), toSetup);
   }
+}
+
+const noSubscribe = () => () => {};
+
+/** False while prerendering and hydrating, true once running in the browser. */
+function useInBrowser() {
+  return useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  );
 }
