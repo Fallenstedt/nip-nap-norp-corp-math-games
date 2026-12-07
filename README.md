@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/icons/logo-round.png" alt="Nip Nap Norp Corp Math Games logo" width="220">
+</p>
+
 # Nip Nap Norp Corp Math Games
 
 A small Next.js site of basic math games for kids. It can be installed as a Progressive Web App (PWA).
