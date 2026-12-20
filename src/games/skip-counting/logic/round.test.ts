@@ -4,13 +4,24 @@ import { createRound, isPerfect, previousNumber, roundReducer, type RoundAction,
 
 const start = () => createRound(2, [2, 4, 6]);
 const run = (state: RoundState, ...actions: RoundAction[]) => actions.reduce(roundReducer, state);
-const answer = (text: string): RoundAction[] => [...[...text].map((digit) => ({ type: "digit" as const, digit })), { type: "submit" }];
+const type = (text: string): RoundAction[] => [...text].map((digit) => ({ type: "digit" as const, digit }));
+const answer = (text: string): RoundAction[] => [...type(text), { type: "submit" }];
 
 describe("roundReducer", () => {
   it("moves straight on after a right answer", () => {
     const s = run(start(), ...answer("2"));
     expect(s).toMatchObject({ index: 1, input: "", tries: 0, phase: "answering", outcomes: ["first-try"] });
     expect(previousNumber(s)).toBe(2);
+  });
+
+  it("accepts a right answer as soon as it's typed, without a submit", () => {
+    const s = run(createRound(5, [5, 10, 15]), ...type("5"), ...type("10"));
+    expect(s).toMatchObject({ index: 2, input: "", phase: "answering", outcomes: ["first-try", "first-try"] });
+  });
+
+  it("waits for more digits while the answer is incomplete", () => {
+    const s = run(createRound(5, [5, 10, 15]), ...type("5"), ...type("1"));
+    expect(s).toMatchObject({ index: 1, input: "1", phase: "answering" });
   });
 
   it("allows a second try after a wrong answer", () => {
