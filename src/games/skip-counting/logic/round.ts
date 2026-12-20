@@ -1,10 +1,11 @@
 /**
  * The state of one round, as a pure reducer (used with React's useReducer).
  *
- * The player types each number of the sequence in order. A right answer
- * fills in its spot and moves straight on to the next one:
+ * The player types each number of the sequence in order. As soon as the
+ * typed number is right, it fills in its spot and moves straight on to the
+ * next one, with no need to press Check. Check is only for a wrong answer:
  *
- *   answering ──submit (right)──▶ answering (next number) … ──▶ done
+ *   answering ──type (right)──▶ answering (next number) … ──▶ done
  *       │
  *       └─submit (wrong)──▶ wrong ──type──▶ answering
  *                             └─ after MAX_TRIES wrong: number is shown, move on
@@ -47,6 +48,10 @@ export function isPerfect(outcomes: Outcome[]): boolean {
   return outcomes.length > 0 && outcomes.every((o) => o === "first-try");
 }
 
+function isRight(state: RoundState, input: string): boolean {
+  return Number(input) === state.sequence[state.index];
+}
+
 function finishNumber(state: RoundState, outcome: Outcome): RoundState {
   const index = state.index + 1;
   return {
@@ -68,7 +73,9 @@ export function roundReducer(state: RoundState, action: RoundAction): RoundState
       // After a wrong guess, typing starts a fresh answer.
       const base = state.phase === "wrong" || state.input === "0" ? "" : state.input;
       if (base.length >= MAX_INPUT_DIGITS) return state;
-      return { ...state, input: base + action.digit, phase: "answering" };
+      const input = base + action.digit;
+      if (isRight(state, input)) return finishNumber(state, state.tries === 0 ? "first-try" : "second-try");
+      return { ...state, input, phase: "answering" };
     }
 
     case "backspace":
@@ -80,7 +87,7 @@ export function roundReducer(state: RoundState, action: RoundAction): RoundState
     case "submit": {
       if (state.phase !== "answering" || state.input === "") return state;
 
-      if (Number(state.input) === state.sequence[state.index]) {
+      if (isRight(state, state.input)) {
         return finishNumber(state, state.tries === 0 ? "first-try" : "second-try");
       }
 

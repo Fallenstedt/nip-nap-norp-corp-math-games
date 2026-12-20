@@ -105,7 +105,7 @@ export function PlayScreen({ settings, onFinish, onQuit }: PlayScreenProps) {
           disabled={!done && (state.input === "" || state.phase === "wrong")}
           onClick={primaryAction}
         >
-          {done ? "Finish! 🎉" : "Check ✓"}
+          {done ? "Finish! 🎉" : "Not sure? Check ✓"}
         </Button>
       </section>
     </div>
