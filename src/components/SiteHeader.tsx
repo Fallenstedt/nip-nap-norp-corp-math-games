@@ -23,6 +23,11 @@ export function SiteHeader() {
               <Link href="/games">Games</Link>
             </Button>
           </li>
+          <li>
+            <Button asChild variant="ghost" className="text-lg font-semibold hover:bg-white/15 hover:text-primary-foreground">
+              <Link href="/install">Install</Link>
+            </Button>
+          </li>
         </ul>
       </nav>
     </header>
