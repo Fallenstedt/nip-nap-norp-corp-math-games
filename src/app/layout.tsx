@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { InstallPromptListener } from "@/lib/install/use-install-prompt";
 import { site } from "@/lib/site";
 import splashScreens from "@/lib/splash-screens.json";
 import "./globals.css";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-4 sm:py-8">{children}</main>
         <SiteFooter />
+        <InstallPromptListener />
       </body>
     </html>
   );

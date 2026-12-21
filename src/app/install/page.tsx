@@ -1,30 +1,8 @@
-'use client';
-
-import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Button } from '@/components/ui/button';
 import { site } from '@/lib/site';
 import { InstallPrompt } from '@/components/InstallPrompt';
 
 export default function InstallPage() {
-  const [userAgent, setUserAgent] = useState<string>('');
-  const [isIOS, setIsIOS] = useState(false);
-  const [isAndroid, setIsAndroid] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const ua = navigator.userAgent.toLowerCase();
-    setUserAgent(ua);
-
-    const iosCheck = /iphone|ipad|ipod/.test(ua);
-    const androidCheck = /android/.test(ua);
-    const desktopCheck = !iosCheck && !androidCheck;
-
-    setIsIOS(iosCheck);
-    setIsAndroid(androidCheck);
-    setIsDesktop(desktopCheck);
-  }, []);
-
   return (
     <div className="flex flex-col gap-12">
       {/* Hero Section */}
@@ -47,11 +25,11 @@ export default function InstallPage() {
               <span className="text-brand-coral">Math Games!</span>
             </h1>
             <p className="mt-3 text-lg text-muted-foreground">
-              Play anytime, even without internet. Keep your scores and progress saved.
+              Play anytime with one tap. Keep your scores and progress saved.
             </p>
           </div>
 
-          <InstallPrompt isIOS={isIOS} isAndroid={isAndroid} isDesktop={isDesktop} />
+          <InstallPrompt />
         </div>
       </section>
 
@@ -156,15 +134,6 @@ export default function InstallPage() {
               <h3 className="font-bold">Looks Like an App</h3>
               <p className="text-sm text-muted-foreground">
                 Full screen, no browser clutter
-              </p>
-            </div>
-          </div>
-          <div className="flex gap-3">
-            <span className="text-2xl">📡</span>
-            <div>
-              <h3 className="font-bold">Works Offline</h3>
-              <p className="text-sm text-muted-foreground">
-                Play even without internet
               </p>
             </div>
           </div>

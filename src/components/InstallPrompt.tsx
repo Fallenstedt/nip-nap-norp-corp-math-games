@@ -1,126 +1,122 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { Button } from '@/components/ui/button';
+import { useInstallPrompt } from '@/lib/install/use-install-prompt';
+import { browserFrom, installMethod, type Browser, type InstallMethod } from '@/lib/install/install-method';
+import { canWebInstall, webInstall, type WebInstallResult } from '@/lib/install/web-install';
 
-interface InstallPromptProps {
-  isIOS: boolean;
-  isAndroid: boolean;
-  isDesktop: boolean;
+const subscribeToNothing = () => () => {};
+
+/** `null` on the server, which does not know the browser. */
+function useBrowser(): Browser | null {
+  return useSyncExternalStore(
+    subscribeToNothing,
+    () => browserFrom(navigator.userAgent, navigator.maxTouchPoints),
+    () => null,
+  );
 }
 
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+function useIsStandalone(): boolean {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia('(display-mode: standalone)');
+      query.addEventListener('change', onChange);
+      return () => query.removeEventListener('change', onChange);
+    },
+    () => window.matchMedia('(display-mode: standalone)').matches,
+    () => false,
+  );
 }
 
-export function InstallPrompt({ isIOS, isAndroid, isDesktop }: InstallPromptProps) {
-  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [isInstalled, setIsInstalled] = useState(false);
+/** A failed install falls back to the steps in the browser menu. */
+function shownMethod(method: InstallMethod, result: WebInstallResult | null): InstallMethod {
+  if (result === 'installed') return 'installed';
+  if (result === 'failed') return 'browser-menu';
+  return method;
+}
+
+/** The install button, or the steps to install Math Games in this browser. */
+export function InstallPrompt() {
+  const browser = useBrowser();
+  const isStandalone = useIsStandalone();
+  const hasWebInstall = useSyncExternalStore(subscribeToNothing, canWebInstall, () => false);
+  const { canPrompt, prompt } = useInstallPrompt();
+  const [result, setResult] = useState<WebInstallResult | null>(null);
   const [isInstalling, setIsInstalling] = useState(false);
 
-  useEffect(() => {
-    // Check if the app is already installed
-    if (window.matchMedia('(display-mode: standalone)').matches) {
-      setIsInstalled(true);
-      return;
-    }
+  if (!browser) return null;
 
-    const handleBeforeInstallPrompt = (e: Event) => {
-      e.preventDefault();
-      setInstallPrompt(e as BeforeInstallPromptEvent);
-    };
+  const method = shownMethod(
+    installMethod({ browser, isStandalone, canWebInstall: hasWebInstall, canPrompt }),
+    result,
+  );
 
-    const handleAppInstalled = () => {
-      setIsInstalled(true);
-      setInstallPrompt(null);
-    };
-
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-    window.addEventListener('appinstalled', handleAppInstalled);
-
-    return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-      window.removeEventListener('appinstalled', handleAppInstalled);
-    };
-  }, []);
-
-  const handleInstall = async () => {
-    if (!installPrompt) return;
-
+  // The browser needs a recent click, so start the install first in the handler.
+  async function install() {
     setIsInstalling(true);
     try {
-      installPrompt.prompt();
-      const { outcome } = await installPrompt.userChoice;
-
-      if (outcome === 'accepted') {
-        setIsInstalled(true);
-      }
-      setInstallPrompt(null);
-    } catch (error) {
-      console.error('Installation failed:', error);
+      if (method === 'web-install') setResult(await webInstall());
+      else await prompt();
     } finally {
       setIsInstalling(false);
     }
-  };
-
-  if (isInstalled) {
-    return (
-      <div className="rounded-xl bg-green-100 px-6 py-4 text-center">
-        <p className="font-bold text-green-800">
-          ✓ Math Games is installed! Check your home screen.
-        </p>
-      </div>
-    );
   }
 
-  // Desktop/PWA support
-  if (isDesktop && installPrompt) {
-    return (
-      <Button
-        onClick={handleInstall}
-        disabled={isInstalling}
-        size="lg"
-        className="h-14 rounded-full px-10 text-xl font-bold shadow transition hover:scale-105"
-      >
-        {isInstalling ? 'Installing...' : '📲 Install App'}
-      </Button>
-    );
+  switch (method) {
+    case 'installed':
+      return (
+        <Note tone="green">
+          ✓ Math Games is installed!{' '}
+          {isStandalone ? 'You are playing in the app.' : 'Open it from your home screen or your apps.'}
+        </Note>
+      );
+    case 'web-install':
+    case 'prompt':
+      return (
+        <Button
+          onClick={install}
+          disabled={isInstalling}
+          size="lg"
+          className="h-14 rounded-full px-10 text-xl font-bold shadow transition hover:scale-105"
+        >
+          {isInstalling ? 'Installing...' : '📲 Install App'}
+        </Button>
+      );
+    case 'ios':
+      return (
+        <Note>
+          Tap the <Key>Share</Key> button (in Safari it can be in the ••• menu), then tap{' '}
+          &quot;Add to Home Screen&quot;.
+        </Note>
+      );
+    case 'mac-safari':
+      return (
+        <Note>
+          In the menu bar, choose <Key>File</Key> then <Key>Add to Dock</Key>. This needs Safari 17 or later.
+        </Note>
+      );
+    case 'firefox':
+      return <Note>Firefox can&apos;t install apps. Open this page in Chrome or Edge to install Math Games.</Note>;
+    case 'browser-menu':
+      return (
+        <Note>
+          Open your browser&apos;s menu and choose &quot;Install app&quot; or &quot;Add to Home screen&quot;. Already
+          installed? Open Math Games from your apps.
+        </Note>
+      );
   }
+}
 
-  // Android
-  if (isAndroid && installPrompt) {
-    return (
-      <Button
-        onClick={handleInstall}
-        disabled={isInstalling}
-        size="lg"
-        className="h-14 rounded-full px-10 text-xl font-bold shadow transition hover:scale-105"
-      >
-        {isInstalling ? 'Installing...' : '📱 Install on Home Screen'}
-      </Button>
-    );
-  }
+function Note({ tone = 'blue', children }: { tone?: 'blue' | 'green'; children: React.ReactNode }) {
+  const colors = tone === 'green' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-900';
+  return (
+    <div className={`rounded-xl px-6 py-4 text-center ${colors}`}>
+      <p className="text-sm font-semibold">{children}</p>
+    </div>
+  );
+}
 
-  // iOS
-  if (isIOS) {
-    return (
-      <div className="rounded-xl bg-blue-100 px-6 py-4 text-center">
-        <p className="text-sm font-semibold text-blue-900">
-          Tap the{' '}
-          <span className="inline-block rounded bg-white px-2 py-1 font-mono text-xs">
-            Share
-          </span>{' '}
-          button below and select &quot;Add to Home Screen&quot;
-        </p>
-      </div>
-    );
-  }
-
-  // Fallback for browsers that don't support PWA install
-  if (!installPrompt) {
-    return null;
-  }
-
-  return null;
+function Key({ children }: { children: React.ReactNode }) {
+  return <span className="inline-block rounded bg-white px-2 py-1 font-mono text-xs">{children}</span>;
 }
