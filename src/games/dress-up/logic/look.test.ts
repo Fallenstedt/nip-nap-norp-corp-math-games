@@ -46,37 +46,24 @@ describe("decorations", () => {
     expect(things(look, APARTMENT)).toEqual(["decor/sofa", BILL]);
     expect(things(takeOff(look, item("decor/ball")), BEACH)).toEqual(["decor/umbrella", BILL]);
   });
-
-  it("can go in a place Bill is only trying", () => {
-    const look = putOn(NEW_LOOK, item("decor/ball"), BEACH);
-    expect(look.place).toBe(APARTMENT);
-    expect(things(look, BEACH)).toEqual(["decor/ball", BILL]);
-    expect(things(look, APARTMENT)).toEqual([BILL]);
-    expect(things(takeOff(look, item("decor/ball"), BEACH), BEACH)).toEqual([BILL]);
-  });
-
-  it("stay where they were dragged before they were bought", () => {
-    const look = putOn(NEW_LOOK, item("decor/sofa"), APARTMENT, { x: 300, y: 600 });
-    expect(roomOf(look, APARTMENT)).toContainEqual({ id: "decor/sofa", x: 300, y: 600 });
-  });
 });
 
 describe("moveTo", () => {
   it("puts the thing in front of the others", () => {
-    const look = moveTo(wear("decor/bathtub", "decor/lamp"), APARTMENT, "decor/bathtub", { x: 480, y: 780 });
+    const look = moveTo(wear("decor/bathtub", "decor/lamp"), "decor/bathtub", { x: 480, y: 780 });
     expect(things(look)).toEqual(["decor/lamp", BILL, "decor/bathtub"]);
     expect(roomOf(look, APARTMENT).at(-1)).toEqual({ id: "decor/bathtub", x: 480, y: 780 });
   });
 
   it("never moves a thing where the player can't reach it", () => {
-    const far = moveTo(NEW_LOOK, APARTMENT, BILL, { x: 5000, y: -5000 });
+    const far = moveTo(NEW_LOOK, BILL, { x: 5000, y: -5000 });
     expect(roomOf(far, APARTMENT)).toEqual([{ id: BILL, x: 1000, y: 90 }]);
   });
 });
 
 describe("parseLook", () => {
   it("reads back a saved look", () => {
-    const look = moveTo(wear("hat/cap", "pose/dance", BEACH, "decor/ball"), BEACH, BILL, { x: 200, y: 700 });
+    const look = moveTo(wear("hat/cap", "pose/dance", BEACH, "decor/ball"), BILL, { x: 200, y: 700 });
     expect(parseLook(JSON.stringify(look))).toEqual(look);
   });
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 760 400">
+  <style>@media (prefers-reduced-motion:no-preference){.f{animation:f 2.7s ease-out infinite;transform-box:fill-box;transform-origin:center}.g{animation-delay:-.9s}.h{animation-delay:-1.8s}}@keyframes f{0%{transform:scale(.1);opacity:0}8%{opacity:1}60%{transform:none;opacity:1}to{transform:scale(1.06);opacity:0}}</style>
+  <path d="M140 398V316M380 398V226M618 398V340" stroke="#ffe9a8" stroke-width="7" stroke-dasharray="1 17" opacity=".8"/>
+  <g class="f">
+    <path d="M170 180L240 180M166 195L226.6 230M155 206L190 266.6M140 210L140 280M125 206L90 266.6M114 195L53.4 230M110 180L40 180M114 165L53.4 130M125 154L90 93.4M140 150L140 80M155 154L190 93.4M166 165L226.6 130" stroke="#ff5fa2" stroke-width="11"/>
+    <path d="M151.1 184.6L180.7 196.8M144.6 191.1L156.8 220.7M135.4 191.1L123.2 220.7M128.9 184.6L99.3 196.8M128.9 175.4L99.3 163.2M135.4 168.9L123.2 139.3M144.6 168.9L156.8 139.3M151.1 175.4L180.7 163.2" stroke="#ffd43b" stroke-width="7"/>
+    <path d="M258 180h0M242.2 239h0M199 282.2h0M140 298h0M81 282.2h0M37.8 239h0M22 180h0M37.8 121h0M81 77.8h0M140 62h0M199 77.8h0M242.2 121h0" stroke="#ffd43b" stroke-width="16"/>
+    <path d="M140 166Q140 180 154 180Q140 180 140 194Q140 180 126 180Q140 180 140 166Z" fill="#fff"/>
+  </g>
+  <g class="f g">
+    <path d="M404 112L464 112M399.4 126.1L448 161.4M387.4 134.8L406 191.9M372.6 134.8L354 191.9M360.6 126.1L312 161.4M356 112L296 112M360.6 97.9L312 62.6M372.6 89.2L354 32.1M387.4 89.2L406 32.1M399.4 97.9L448 62.6" stroke="#38c6f4" stroke-width="11"/>
+    <path d="M480 112h0M460.9 170.8h0M410.9 207.1h0M349.1 207.1h0M299.1 170.8h0M280 112h0M299.1 53.2h0M349.1 16.9h0M410.9 16.9h0M460.9 53.2h0" stroke="#38c6f4" stroke-width="19"/>
+    <path d="M480 112h0M460.9 170.8h0M410.9 207.1h0M349.1 207.1h0M299.1 170.8h0M280 112h0M299.1 53.2h0M349.1 16.9h0M410.9 16.9h0M460.9 53.2h0" stroke="#fff" stroke-width="10"/>
+    <path d="M380 100Q380 112 392 112Q380 112 380 124Q380 112 368 112Q380 112 380 100Z" fill="#fff"/>
+  </g>
+  <g class="f h">
+    <path d="M648 196L726 196M636.7 219.5L685.3 280.4M611.3 225.2L594 301.3M591 209L520.7 242.9M591 183L520.7 149.1M611.3 166.8L594 90.7M636.7 172.5L685.3 111.6" stroke="#4fd65a" stroke-width="11"/>
+    <path d="M645 209L715.3 242.9M624.7 225.2L642 301.3M599.3 219.5L550.7 280.4M588 196L510 196M599.3 172.5L550.7 111.6M624.7 166.8L642 90.7M645 183L715.3 149.1" stroke="#ffd43b" stroke-width="11"/>
+    <path d="M744 196h0M731.5 250.7h0M696.6 294.5h0M646 318.8h0M590 318.8h0M539.4 294.5h0M504.5 250.7h0M492 196h0M504.5 141.3h0M539.4 97.5h0M590 73.2h0M646 73.2h0M696.6 97.5h0M731.5 141.3h0" stroke="#ff5fa2" stroke-width="15"/>
+    <path d="M618 181Q618 196 633 196Q618 196 618 211Q618 196 603 196Q618 196 618 181Z" fill="#fff"/>
+  </g>
+</svg>

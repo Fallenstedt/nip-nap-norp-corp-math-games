@@ -3,18 +3,19 @@ import type { ReactNode, Ref } from "react";
 import { findItem, GROUND, pictureOf, type Point } from "../logic/catalog";
 import { BILL, roomOf, wornIn, type Look } from "../logic/look";
 import { Bill, FRAME } from "./Bill";
-import { Movable } from "./Movable";
+import { Movable, Still, type MovableProps } from "./Movable";
 
 /** Bill's size on the stage, compared to the pictures of the poses. */
 const BILL_SCALE = 0.7;
 
 type StageProps = {
   look: Look;
-  onMove: (id: string, to: Point) => void;
-  billRef: Ref<HTMLDivElement>;
+  /** Lets the player move things. Without it, the stage is only a picture. */
+  onMove?: (id: string, to: Point) => void;
+  billRef?: Ref<HTMLDivElement>;
 };
 
-/** The place, with Bill and everything else that's in it. */
+/** The place, with Bill and everything else that's in it. It goes in a box that's 5:4, like StageFrame. */
 export function Stage({ look, onMove, billRef }: StageProps) {
   const place = findItem("place", look.place)!;
   const pose = findItem("pose", look.pose)!;
@@ -25,25 +26,25 @@ export function Stage({ look, onMove, billRef }: StageProps) {
   things.sort((a, b) => (a.id < b.id ? -1 : 1));
 
   return (
-    <StageFrame>
+    <>
       <Image src={pictureOf(place)} alt={place.name} fill loading="eager" className="pointer-events-none object-cover" />
       {things.map(({ id, depth, ...at }) => {
         if (id === BILL) {
           const clothes = wearing.map((item) => item.name).join(", ");
           return (
-            <Movable
+            <Thing
               key={id}
               label={`Bill: ${pose.name}${clothes && ` Wearing: ${clothes}`}`}
               at={at}
               width={FRAME.width * BILL_SCALE}
               feet={(GROUND - FRAME.y) / FRAME.height}
               depth={depth}
-              onMove={(to) => onMove(id, to)}
+              onMove={onMove && ((to) => onMove(id, to))}
               ref={billRef}
               className="pointer-events-none"
             >
               <Bill pose={pose} wearing={wearing} className="w-full origin-bottom motion-safe:animate-breathe" />
-            </Movable>
+            </Thing>
           );
         }
 
@@ -51,14 +52,14 @@ export function Stage({ look, onMove, billRef }: StageProps) {
         if (!item) return null;
         const [width, height] = item.size;
         return (
-          <Movable
+          <Thing
             key={id}
             label={item.name}
             at={at}
             width={width}
             depth={item.flat ? 0 : depth}
             lift={!item.flat}
-            onMove={(to) => onMove(id, to)}
+            onMove={onMove && ((to) => onMove(id, to))}
           >
             <Image
               src={pictureOf(item)}
@@ -68,11 +69,16 @@ export function Stage({ look, onMove, billRef }: StageProps) {
               loading="eager"
               className="pointer-events-none h-auto w-full origin-bottom motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-300"
             />
-          </Movable>
+          </Thing>
         );
       })}
-    </StageFrame>
+    </>
   );
+}
+
+/** A thing the player can move, or one that stays put on a stage that's only a picture. */
+function Thing({ onMove, ...props }: Omit<MovableProps, "onMove"> & { onMove?: MovableProps["onMove"] }) {
+  return onMove ? <Movable {...props} onMove={onMove} /> : <Still {...props} />;
 }
 
 /** The stage's border and shape. It's empty until the page knows what the player saved. */

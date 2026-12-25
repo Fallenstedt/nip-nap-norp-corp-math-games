@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3b1406" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" viewBox="96 -140 216 526">
+  <defs><path id="a" d="M-22 70C-30 44 -52 34 -70 42C-88 50 -92 76 -84 100C-78 118 -84 132 -96 148C-116 176 -114 230 -84 256C-56 280 -20 286 0 286C20 286 56 280 84 256C114 230 116 176 96 148C84 132 78 118 84 100C92 70 90 32 70 22C50 12 30 30 22 60Z"/><clipPath id="c"><use href="#a"/></clipPath></defs>
+  <g transform="translate(180 132) rotate(-8) scale(.85)">
+    <g fill="#d9dee6" stroke-width="6"><path d="M-22 -296H-34M-21 -276H-33M-20 -256H-32M22 -296H34M21 -276H33M20 -256H32"/><circle cx="-38" cy="-296" r="7"/><circle cx="-37" cy="-276" r="7"/><circle cx="-36" cy="-256" r="7"/><circle cx="38" cy="-296" r="7"/><circle cx="37" cy="-276" r="7"/><circle cx="36" cy="-256" r="7"/></g>
+    <path d="M-15 -232L-24 -290C-24 -302 -12 -310 0 -310C12 -310 24 -302 24 -290L15 -232Z" fill="#ed5a4a"/>
+    <path d="M-14 -236V96H14V-236Z" fill="#8a4e1e"/>
+    <path d="M-12 -212H12M-12 -190H12M-12 -170H12M-12 -151H12M-12 -133H12M-12 -116H12M-12 -100H12M-12 -85H12M-12 -71H12M-12 -58H12M-12 -46H12M-12 -35H12M-12 -25H12" stroke="#d9dee6" stroke-width="3"/>
+    <g fill="#fff3d6" stroke="none"><circle cy="-180" r="4"/><circle cy="-142" r="4"/><circle cy="-108" r="4"/><circle cy="-78" r="4"/><circle cx="-5" cy="-52" r="3.5"/><circle cx="5" cy="-52" r="3.5"/></g>
+    <path d="M-14 -236V96H14V-236Z"/><path d="M-13 -232H13" stroke="#fff3d6" stroke-width="5"/>
+    <use href="#a" fill="#ed5a4a"/>
+    <g clip-path="url(#c)" stroke="none">
+      <path d="M130 120C100 220 60 270 -20 300H140Z" fill="#c23840"/>
+      <path d="M-100 150C-112 190 -100 230 -74 252" stroke="#ff9a8f" stroke-width="10"/>
+    </g>
+    <path d="M-26 100C-52 104 -66 128 -62 152C-58 176 -74 198 -66 226C-58 254 -20 260 6 252C34 244 46 222 40 200L28 100Z" fill="#fff3d6" stroke-width="6"/>
+    <path d="M-14 96V30H14V96" fill="#8a4e1e" stroke-width="6"/>
+    <g fill="#3b3a44" stroke-width="5"><rect x="-24" y="112" width="48" height="16" rx="6"/><rect x="-24" y="150" width="48" height="16" rx="6"/><rect x="-24" y="188" width="48" height="16" rx="6"/></g>
+    <rect x="-28" y="222" width="56" height="14" rx="4" fill="#d9dee6" stroke-width="5"/>
+    <path d="M-7 -232V229M-2 -232V229M3 -232V229M8 -232V229" stroke="#f4f6f8" stroke-width="1.5"/>
+    <g fill="#fcc534" stroke-width="5"><circle cx="58" cy="210" r="9"/><circle cx="64" cy="236" r="9"/><circle cx="46" cy="258" r="8"/></g>
+    <use href="#a"/>
+  </g>
+</svg>

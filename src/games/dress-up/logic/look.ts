@@ -54,43 +54,41 @@ export function inside({ x, y }: Point): Point {
   return { x: Math.round(Math.min(1000, Math.max(0, x))), y: Math.round(Math.min(830, Math.max(90, y))) };
 }
 
+/** Changes what's in the place Bill is in. */
+function changeRoom(look: Look, change: (room: Placed[]) => Placed[]): Look {
+  return { ...look, rooms: { ...look.rooms, [look.place]: change(roomOf(look, look.place)) } };
+}
+
 /**
  * Moves a thing (or Bill) and brings it to the front, like a sticker. That's how
  * Bill gets into the bath (move the bath) or onto the sofa (move Bill).
  */
-export function moveTo(look: Look, place: string, id: string, to: Point): Look {
-  const room = [...without(roomOf(look, place), id), { id, ...inside(to) }];
-  return { ...look, rooms: { ...look.rooms, [place]: room } };
+export function moveTo(look: Look, id: string, to: Point): Look {
+  return changeRoom(look, (room) => [...without(room, id), { id, ...inside(to) }]);
 }
 
-/**
- * Shows an item. A decoration goes in `place`: behind everything else there, or
- * to `at` if the player has moved it.
- */
-export function putOn(look: Look, item: Item, place = look.place, at?: Point): Look {
+/** Shows an item. A decoration goes in the place Bill is in, behind everything else there. */
+export function putOn(look: Look, item: Item): Look {
   switch (item.kind) {
     case "pose":
       return { ...look, pose: item.id };
     case "place":
       return { ...look, place: item.id };
-    case "decor": {
-      if (at) return moveTo(look, place, item.id, at);
-      const room = [{ id: item.id, ...item.start }, ...without(roomOf(look, place), item.id)];
-      return { ...look, rooms: { ...look.rooms, [place]: room } };
-    }
+    case "decor":
+      return changeRoom(look, (room) => [{ id: item.id, ...item.start }, ...without(room, item.id)]);
     default:
       return { ...look, wearing: { ...look.wearing, [item.kind]: item.id } };
   }
 }
 
-/** Puts an item away: a decoration out of `place`, clothes off Bill. There's always a pose and a place, so those stay. */
-export function takeOff(look: Look, item: Item, place = look.place): Look {
+/** Puts an item away: a decoration out of the place Bill is in, clothes off Bill. There's always a pose and a place, so those stay. */
+export function takeOff(look: Look, item: Item): Look {
   switch (item.kind) {
     case "pose":
     case "place":
       return look;
     case "decor":
-      return { ...look, rooms: { ...look.rooms, [place]: without(roomOf(look, place), item.id) } };
+      return changeRoom(look, (room) => without(room, item.id));
     default:
       return { ...look, wearing: { ...look.wearing, [item.kind]: undefined } };
   }

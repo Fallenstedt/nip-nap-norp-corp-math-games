@@ -143,33 +143,36 @@ Each game says what its levels pay in its `logic/config.ts`, as a `Reward`: an `
 
 ## Dress Up
 
-At `/dress-up`, players spend coins on clothes and poses for Bill, places to go, and decorations for each place. They can try on anything, but it's only saved once they buy it.
+At `/dress-up`, players spend coins on clothes and poses for Bill, places to go, and decorations for each place. Some things go together in sets: Bill is a singer, so there's a rock star set (headphones, a guitar, drums, a concert stage), and there's a pirate set and a New Year's set too. Tapping something the player doesn't have yet opens a dialog with its price and a Buy button, or with how many more coins it takes.
 
 ```
 src/games/dress-up/
   index.ts                Public export (DressUpGame)
-  DressUpGame.tsx         Trying things on, buying them, moving them
-  BillBanner.tsx          The link on the home page, with Bill just as the player left things
+  DressUpGame.tsx         Putting things on, buying them, moving them
+  BillBanner.tsx          The link on the home page, with the stage just as the player left it
   use-look.ts             Saves Bill's look in localStorage
   logic/                  Pure TypeScript, unit-tested
     catalog.ts            Everything there is and what it costs — tweak the game here
     look.ts               What Bill wears and what's in each place
     *.test.ts
   components/
-    Stage.tsx             The place with everything in it
+    Stage.tsx             The place with everything in it; without onMove it's a still picture
     Bill.tsx              Bill in a pose, dressed up
     Movable.tsx           Moving things with a finger, the mouse or the arrow keys
     Shelf.tsx             The tabs and tiles
-    BuyBar.tsx            The name of the thing, the sum and the Buy button
+    Picture.tsx           A thing in a square, for the tiles and the dialog
+    BuyDialog.tsx         The price, the sum and the Buy button, or how many more coins it takes
+    Caption.tsx           The name of the last thing put on, under the stage
     Price.tsx             A coin and a number
     hop.ts                The little jump when something is tapped or put on
 ```
 
 Rules:
 
+- Nothing goes on Bill before it's bought. There used to be a preview, and it confused some players.
 - Bill wears one hat, one pair of glasses, one thing around the neck and one on the back.
 - Every place has its own decorations. Something that's bought once can go in all of them.
-- A thing that's moved comes to the front, like a sticker. That's how Bill gets onto the sofa (move Bill) or into the bath (move the bath). Rugs, pictures and lights are `flat`: they stay behind everything else.
+- A thing that's moved comes to the front, like a sticker. That's how Bill gets onto the sofa (move Bill) or into the bath, the rowboat or the cardboard box (move it). Rugs, pictures, lights, the red carpet and the fireworks are `flat`: they stay behind everything else.
 - Ids in the catalog are saved on players' devices. Renaming one takes the thing away from everyone who bought it.
 - It isn't in `src/lib/games.ts`: that's the list of math games, which pay coins.
 

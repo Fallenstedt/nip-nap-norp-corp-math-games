@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3b1406" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" viewBox="-172 -304 344 274">
+  <style>@media (prefers-reduced-motion:no-preference){.w{animation:w .8s ease-in-out infinite alternate}.v{animation-delay:-.4s}}@keyframes w{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}</style>
+  <defs>
+    <path id="s" d="M0 -178L10.6 -152.6L38 -150.4L17.1 -132.4L23.5 -105.6L0 -120L-23.5 -105.6L-17.1 -132.4L-38 -150.4L-10.6 -152.6Z"/><clipPath id="c"><use href="#s"/></clipPath>
+    <path id="z" d="M0 0L-9 -11L9 -22L-9 -33L9 -44L-9 -55L9 -66L-9 -77L9 -88L-9 -99L0 -110"/>
+  </defs>
+  <g transform="translate(-50 -112) rotate(-20)"><g class="w">
+    <use href="#z" stroke-width="11"/><use href="#z" stroke="#d9dee6" stroke-width="4"/>
+    <use href="#s" fill="#fcc534"/><g clip-path="url(#c)" stroke="none"><path d="M2 -180H44V-100H2Z" fill="#ee9f1f"/></g><use href="#s"/>
+    <path d="M-6 -158L-2 -168M-26 -146H-18" stroke="#fff3b0" stroke-width="5"/>
+  </g></g>
+  <g transform="translate(52 -114) rotate(18)"><g class="w v">
+    <use href="#z" stroke-width="11"/><use href="#z" stroke="#d9dee6" stroke-width="4"/>
+    <use href="#s" fill="#f07884"/><g clip-path="url(#c)" stroke="none"><path d="M2 -180H44V-100H2Z" fill="#d95b6b"/></g><use href="#s"/>
+    <path d="M-6 -158L-2 -168M-26 -146H-18" stroke="#ffd2d7" stroke-width="5"/>
+  </g></g>
+  <path d="M-124 -40C-118 -96 -66 -122 -4 -122C58 -122 108 -98 122 -44" stroke-width="24"/>
+  <path d="M-124 -40C-118 -96 -66 -122 -4 -122C58 -122 108 -98 122 -44" stroke="#9b6be8" stroke-width="12"/>
+  <g fill="#fff" stroke="none"><circle cx="-102" cy="-80" r="3.5"/><circle cx="-58" cy="-112" r="3"/><circle cx="-4" cy="-122" r="3.5"/><circle cx="50" cy="-116" r="3"/><circle cx="96" cy="-90" r="3.5"/></g>
+</svg>

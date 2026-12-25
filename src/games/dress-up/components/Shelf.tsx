@@ -3,13 +3,12 @@ import { Tabs } from "radix-ui";
 import { ChoiceTile } from "@/components/ChoiceTile";
 import { owns, type Wallet } from "@/lib/coins/wallet";
 import { cn } from "@/lib/utils";
-import { pictureOf, TABS, type Item } from "../logic/catalog";
-import { isOn, wornIn, type Look } from "../logic/look";
-import { Bill } from "./Bill";
+import { TABS, type Item } from "../logic/catalog";
+import { isOn, type Look } from "../logic/look";
+import { Picture } from "./Picture";
 import { Price } from "./Price";
 
 type ShelfProps = {
-  /** How Bill looks right now, with the thing being tried on. */
   look: Look;
   wallet: Wallet;
   onPick: (item: Item) => void;
@@ -60,18 +59,7 @@ function Tile({ item, look, wallet, onPick }: ShelfProps & { item: Item }) {
       // browser scrolls to it, e.g. for someone who uses a keyboard or VoiceOver.
       className="min-h-0 min-w-0 scroll-mb-24 gap-1 rounded-2xl p-1.5 sm:min-h-0 sm:p-2 portrait:scroll-mt-[calc(45svh+5.5rem)]"
     >
-      <span className="relative aspect-square w-full">
-        {item.kind === "pose" ? (
-          <Bill pose={item} wearing={wornIn(look)} className="size-full" />
-        ) : (
-          <Image
-            src={pictureOf(item)}
-            alt=""
-            fill
-            className={item.kind === "place" ? "rounded-xl object-cover" : "object-contain"}
-          />
-        )}
-      </span>
+      <Picture item={item} look={look} />
       <span className="sr-only">{item.name}</span>
       <span
         className={cn(

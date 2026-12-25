@@ -1,10 +1,19 @@
-import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from "react";
+import {
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+  type Ref,
+} from "react";
 import { cn } from "@/lib/utils";
 import { STAGE, type Point } from "../logic/catalog";
 import { inside } from "../logic/look";
 import { hop } from "./hop";
 
-type MovableProps = {
+export type MovableProps = {
   label: string;
   /** Where it stands on the stage: the middle of its bottom edge. */
   at: Point;
@@ -33,6 +42,26 @@ const ARROWS: Record<string, Point> = {
   ArrowUp: { x: 0, y: -KEY_STEP },
   ArrowDown: { x: 0, y: KEY_STEP },
 };
+
+/** Where a thing goes on the stage, and how far in front (see MovableProps). */
+function standAt({ x, y }: Point, width: number, feet: number, zIndex: number): CSSProperties {
+  return {
+    left: `${(x / STAGE.width) * 100}%`,
+    top: `${(y / STAGE.height) * 100}%`,
+    width: `${(width / STAGE.width) * 100}%`,
+    translate: `-50% ${-feet * 100}%`,
+    zIndex,
+  };
+}
+
+/** A thing on a stage that's only a picture, such as the one on the home page. */
+export function Still({ at, width, feet = 1, depth, children }: Omit<MovableProps, "onMove">) {
+  return (
+    <div className="absolute" style={standAt(at, width, feet, depth)}>
+      {children}
+    </div>
+  );
+}
 
 /** A thing on the stage. Drag it (or use the arrow keys) to move it, tap it to make it hop. */
 export function Movable({ label, at, width, feet = 1, depth, lift = true, onMove, className, ref, children }: MovableProps) {
@@ -100,13 +129,7 @@ export function Movable({ label, at, width, feet = 1, depth, lift = true, onMove
         dragTo ? "cursor-grabbing" : "cursor-grab",
         className,
       )}
-      style={{
-        left: `${(x / STAGE.width) * 100}%`,
-        top: `${(y / STAGE.height) * 100}%`,
-        width: `${(width / STAGE.width) * 100}%`,
-        translate: `-50% ${-feet * 100}%`,
-        zIndex: dragTo && lift ? 1000 : depth,
-      }}
+      style={standAt({ x, y }, width, feet, dragTo && lift ? 1000 : depth)}
     >
       <div ref={ref} className="origin-bottom">
         {children}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3b1406" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" viewBox="-190 -236 380 166">
+  <defs><path id="a" d="M-156 -84C-176 -96 -186 -120 -176 -136C-150 -132 -120 -150 -100 -176C-70 -214 -30 -226 4 -226C40 -226 80 -214 104 -178C122 -150 150 -132 176 -132C184 -116 172 -94 154 -82C70 -108 -70 -110 -156 -84Z"/><clipPath id="c"><use href="#a"/></clipPath></defs>
+  <use href="#a" fill="#34303f"/>
+  <g clip-path="url(#c)" stroke="none">
+    <path d="M190 -70C150 -116 120 -170 64 -232H200Z" fill="#221f2b"/>
+    <path d="M-150 -98C-112 -106 -60 -110 0 -108C-40 -100 -100 -94 -150 -84Z" fill="#221f2b"/>
+  </g>
+  <path d="M-166 -126C-142 -124 -114 -140 -94 -166C-64 -202 -30 -212 4 -212C40 -212 74 -202 98 -168C118 -142 144 -124 166 -124" stroke="#fcc534" stroke-width="9"/>
+  <path d="M-150 -118C-132 -122 -116 -134 -104 -150" stroke="#fff0b0" stroke-width="4"/>
+  <use href="#a"/>
+  <circle cx="4" cy="-150" r="26" fill="#fcc534" stroke-width="7"/>
+  <path d="M4 -165L7.8 -155.3L18.3 -154.6L10.2 -148L12.8 -137.9L4 -143.5L-4.8 -137.9L-2.2 -148L-10.3 -154.6L0.2 -155.3Z" fill="#e2981c" stroke="#e2981c" stroke-width="3"/>
+  <path d="M-12 -160C-10 -166 -6 -170 0 -172" stroke="#fff3b0" stroke-width="4"/>
+</svg>
