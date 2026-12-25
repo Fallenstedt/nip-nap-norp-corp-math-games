@@ -1,6 +1,8 @@
 "use client";
 
 import { useLayoutEffect, useState } from "react";
+import { earnCoins, type Award } from "@/lib/coins/use-coins";
+import { rewardFor } from "./logic/config";
 import type { GameSettings, Outcome } from "./logic/types";
 import { PlayScreen } from "./components/PlayScreen";
 import { ResultsScreen } from "./components/ResultsScreen";
@@ -9,7 +11,7 @@ import { SetupScreen } from "./components/SetupScreen";
 type Screen =
   | { name: "setup" }
   | { name: "play"; round: number }
-  | { name: "results"; sequence: number[]; outcomes: Outcome[] };
+  | { name: "results"; sequence: number[]; outcomes: Outcome[]; award: Award };
 
 const DEFAULT_SETTINGS: GameSettings = { countBy: 2 };
 
@@ -51,7 +53,9 @@ export function SkipCountingGame() {
           // A new key starts a fresh round.
           key={screen.round}
           settings={settings}
-          onFinish={(sequence, outcomes) => show({ name: "results", sequence, outcomes })}
+          onFinish={(sequence, outcomes) =>
+            show({ name: "results", sequence, outcomes, award: earnCoins(rewardFor(settings), outcomes) })
+          }
           onQuit={() => show({ name: "setup" })}
         />
       );
@@ -62,6 +66,7 @@ export function SkipCountingGame() {
           countBy={settings.countBy}
           sequence={screen.sequence}
           outcomes={screen.outcomes}
+          award={screen.award}
           onPlayAgain={() => startRound()}
           onChangeGame={() => show({ name: "setup" })}
         />

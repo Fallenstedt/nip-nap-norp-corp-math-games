@@ -2,7 +2,7 @@
 
 import { GameFlow } from "@/components/game/GameFlow";
 import { Answer, RoundResults } from "@/components/game/RoundResults";
-import type { Target } from "./logic/config";
+import { rewardFor, type Target } from "./logic/config";
 import { PlayScreen, type RoundResult } from "./components/PlayScreen";
 import { SetupScreen } from "./components/SetupScreen";
 
@@ -11,11 +11,13 @@ export function MakeTenGame() {
   return (
     <GameFlow<Target, RoundResult>
       defaultSettings={10}
+      rewardFor={rewardFor}
       setup={(initial, onStart) => <SetupScreen initial={initial} onStart={onStart} />}
       play={(target, onFinish, onQuit) => <PlayScreen target={target} onFinish={onFinish} onQuit={onQuit} />}
-      results={(target, { questions, outcomes }, onPlayAgain, onChangeGame) => (
+      results={(target, { questions, outcomes }, award, onPlayAgain, onChangeGame) => (
         <RoundResults
           outcomes={outcomes}
+          award={award}
           review={questions
             .filter((_, i) => outcomes[i] !== "first-try")
             .map((q) => (

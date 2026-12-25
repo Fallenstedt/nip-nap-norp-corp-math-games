@@ -163,6 +163,8 @@
   }
   body {
     @apply bg-background font-sans text-foreground;
+    /* Clear of the notch when a phone is on its side (see viewportFit in layout.tsx). */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {

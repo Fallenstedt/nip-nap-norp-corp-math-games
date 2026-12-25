@@ -1,7 +1,9 @@
 import { useEffect } from "react";
+import { AwardBanner } from "@/components/game/AwardBanner";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { celebrate, stopCelebrations } from "@/lib/celebrate";
+import type { Award } from "@/lib/coins/use-coins";
 import { playWinSong } from "@/lib/sounds";
 import { cn } from "@/lib/utils";
 import { OPERATIONS } from "../logic/config";
@@ -11,6 +13,7 @@ import type { Outcome, Question, Slot } from "../logic/types";
 type ResultsScreenProps = {
   questions: Question[];
   outcomes: Outcome[];
+  award: Award;
   onPlayAgain: () => void;
   onChangeGame: () => void;
 };
@@ -24,7 +27,7 @@ const OUTCOME_STYLES: Record<Outcome, { dot: string; mark: string; label: string
   revealed: { dot: "bg-muted-foreground/30", mark: "•", label: "Shown" },
 };
 
-export function ResultsScreen({ questions, outcomes, onPlayAgain, onChangeGame }: ResultsScreenProps) {
+export function ResultsScreen({ questions, outcomes, award, onPlayAgain, onChangeGame }: ResultsScreenProps) {
   const perfect = isPerfect(outcomes);
   const firstTry = outcomes.filter((o) => o === "first-try").length;
   const toPractice = questions.filter((_, i) => outcomes[i] !== "first-try");
@@ -59,6 +62,8 @@ export function ResultsScreen({ questions, outcomes, onPlayAgain, onChangeGame }
             : `${firstTry} of ${outcomes.length} right on the first try.`}
         </p>
       </div>
+
+      <AwardBanner award={award} />
 
       <ol className="flex flex-wrap justify-center gap-2" aria-label="Your answers">
         {outcomes.map((outcome, i) => (

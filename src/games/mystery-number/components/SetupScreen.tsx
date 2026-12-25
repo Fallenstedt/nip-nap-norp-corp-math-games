@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { ChoiceTile } from "@/components/ChoiceTile";
 import { LevelNumber } from "@/components/game/LevelNumber";
+import { RewardBadge, RewardNote } from "@/components/game/RewardBadge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { LEVEL_ORDER, OPERATION_ORDER, OPERATIONS } from "../logic/config";
+import { LEVEL_ORDER, OPERATION_ORDER, OPERATIONS, rewardFor } from "../logic/config";
 import type { GameSettings } from "../logic/types";
 import { OPERATION_STYLES } from "./styles";
 
@@ -54,10 +55,13 @@ export function SetupScreen({ initial, onStart }: SetupScreenProps) {
             >
               <span className="text-lg font-bold">Level</span>
               <LevelNumber level={id} className="text-6xl" />
+              <RewardBadge reward={rewardFor({ operation, level: id })} />
             </ChoiceTile>
           ))}
         </div>
       </section>
+
+      <RewardNote reward={rewardFor({ operation, level })} />
 
       <Button
         size="lg"

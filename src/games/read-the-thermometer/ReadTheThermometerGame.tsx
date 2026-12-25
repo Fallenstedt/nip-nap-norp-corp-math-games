@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { GameFlow } from "@/components/game/GameFlow";
 import { Answer, RoundResults } from "@/components/game/RoundResults";
+import { REWARD } from "./logic/config";
 import { countUpFrom } from "./logic/questions";
 import { PlayScreen, type RoundResult } from "./components/PlayScreen";
 
@@ -13,10 +14,12 @@ export function ReadTheThermometerGame() {
   return (
     <GameFlow<null, RoundResult>
       defaultSettings={null}
+      rewardFor={() => REWARD}
       play={(_, onFinish) => <PlayScreen onFinish={onFinish} />}
-      results={(_, { questions, outcomes }, onPlayAgain) => (
+      results={(_, { questions, outcomes }, award, onPlayAgain) => (
         <RoundResults
           outcomes={outcomes}
+          award={award}
           review={questions
             .filter((_, i) => outcomes[i] !== "first-try")
             .map((q) => {

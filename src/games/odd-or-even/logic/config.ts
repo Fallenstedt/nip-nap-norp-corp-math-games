@@ -1,5 +1,6 @@
 /** Tunable game settings. Change numbers here, not in the logic or UI. */
 import type { LevelId } from "@/components/game/levels";
+import type { Reward } from "@/lib/coins/wallet";
 
 export const QUESTIONS_PER_ROUND = 10;
 
@@ -24,3 +25,8 @@ export const LEVELS: Record<LevelId, LevelConfig> = {
   medium: { min: 1, max: 20, dots: true },
   hard: { min: 10, max: 999, dots: false },
 };
+
+/** The coins each level pays. */
+export function rewardFor(level: LevelId): Reward {
+  return { id: `odd-or-even:${level}`, difficulty: level };
+}

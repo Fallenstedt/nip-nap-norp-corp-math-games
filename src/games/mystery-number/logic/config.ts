@@ -1,5 +1,6 @@
 /** Tunable game settings. Change numbers here, not in the logic or UI. */
-import type { LevelId, Operation, Slot } from "./types";
+import type { Reward } from "@/lib/coins/wallet";
+import type { GameSettings, LevelId, Operation, Slot } from "./types";
 
 export const QUESTIONS_PER_ROUND = 10;
 
@@ -45,3 +46,8 @@ export const OPERATIONS: Record<Operation, OperationConfig> = {
 
 /** The order kids usually learn them in. */
 export const OPERATION_ORDER: Operation[] = ["add", "subtract", "multiply", "divide"];
+
+/** The coins each level pays. Every operation has its own three levels to earn from. */
+export function rewardFor({ operation, level }: GameSettings): Reward {
+  return { id: `mystery-number:${operation}:${level}`, difficulty: level };
+}

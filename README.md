@@ -45,8 +45,8 @@ src/
     what-time/            What Time Is It?
     read-the-thermometer/ Read the Thermometer
     value-blocks/         Value Blocks
-  components/             Shared UI (SiteHeader, SiteFooter, GameCard, GameGrid,
-                          NumberPad and ChoiceTile used by the games)
+  components/             Shared UI (SiteHeader, MobileNav, SiteFooter, GameCard,
+                          GameGrid, NumberPad and ChoiceTile used by the games)
     game/                 Building blocks for games (see "Shared game pieces")
     ui/                   shadcn/ui components (button, card, badge, progress)
   lib/
@@ -55,6 +55,7 @@ src/
     splash-screens.json   iOS screen sizes that get a launch screen
     utils.ts              cn() class-name helper used by shadcn components
     celebrate.ts          Confetti celebrations (wraps canvas-confetti)
+    coins/                Coins for finishing rounds (see "Coins")
     quiz.ts               Shared one-question-at-a-time round reducer
     random.ts             randomInt / pick / shuffle / uniqueItems
 public/
@@ -93,6 +94,44 @@ After changing the logo, remake the icons, favicon and launch screens:
 ```bash
 node scripts/make-icons.mjs
 ```
+
+## Navigation
+
+The main links are listed once, in `src/components/nav-links.ts`. `SiteHeader` shows them on wide screens, and `MobileNav` shows them on phones (under 640 px) as a bar along the bottom. Game pages don't get the bar: it would sit right under the number pad, where a stray tap would lose the round.
+
+The bar stays clear of the iPhone home indicator with `env(safe-area-inset-bottom)`, which needs `viewportFit: "cover"` in `src/app/layout.tsx`.
+
+## Coins
+
+A round with at least 8 right answers pays coins: 1 for an easy level, 2 for medium, 3 for hard. Second tries count; answers the game had to show don't. After a round with too few, the player can try again right away.
+
+Once a level has paid, it doesn't pay again for 24 hours. Every level waits on its own, so there's another one to try. There's nothing to spend coins on yet.
+
+```
+lib/coins/
+  wallet.ts               Pure TypeScript, unit-tested: what a level pays, the right answers it takes,
+                          the 24-hour wait — tweak them here
+  use-coins.ts            Saves the wallet in localStorage; earnCoins(), useCoins(), useMinutesLeft()
+components/
+  CoinBalance.tsx         The count in the site header
+  game/RewardBadge.tsx    What a level pays, on the setup screens
+  game/AwardBanner.tsx    What the round paid, or why it didn't, on the results screens
+```
+
+Each game says what its levels pay in its `logic/config.ts`, as a `Reward`: an `id` and a difficulty.
+
+| Game                                                      | What waits on its own        | Coins                                             |
+| --------------------------------------------------------- | ---------------------------- | ------------------------------------------------- |
+| Odd or Even, Coin Counter, What Time Is It?, Value Blocks | each level                   | 1, 2, 3                                           |
+| Mystery Number                                            | each level of each operation | 1, 2, 3                                           |
+| Make 10                                                   | each target                  | 10 → 1, 20 → 2, 100 → 3                           |
+| Skip Counting                                             | each number                  | 1, 2, 5, 10 → 1; 3, 4, 6, 11 → 2; 7, 8, 9, 12 → 3 |
+| Read the Thermometer                                      | the whole game               | 3                                                 |
+
+- **A round needs at least 8 questions**, or it can never pay (`MIN_RIGHT_ANSWERS` in `wallet.ts`; a test checks every game).
+- **Reward ids are saved on players' devices.** Renaming one makes that level pay again early.
+- **Call `earnCoins()` from the handler that ends the round, not from an effect.** An effect runs again when the player comes back to the page. `GameFlow` does this for the games that use it.
+- **Coins stay in one browser on one device.** On an iPhone, Safari and the installed app each have their own.
 
 ## Celebrations
 
@@ -207,7 +246,7 @@ Read an analog clock and pick the time from 4 choices (or press 1–4). Level 1:
 Make 10, Odd or Even, Coin Counter and What Time Is It? are built from shared parts, so a new one-question-at-a-time game is mostly its question logic and its picture:
 
 - `lib/quiz.ts`: the round reducer. Answers are typed (number pad) or picked (choices); it handles tries, revealing the answer, and outcomes.
-- `components/game/GameFlow.tsx`: the setup → play → results screens.
+- `components/game/GameFlow.tsx`: the setup → play → results screens. Pays the round's coins.
 - `components/game/PlayLayout.tsx`, `RoundHeader.tsx`, `AnswerBox.tsx`, `ChoiceButton.tsx`, `QuizActionButton.tsx`: the play screen.
 - `components/game/LevelSetup.tsx` and `levels.ts`: a Level 1 / 2 / 3 setup screen. Players see "Level 1–3"; in code the ids are still `easy` / `medium` / `hard`. `LevelNumber.tsx` draws the numeral like the logo's digits (blue 1, pink 2, green 3), and `LevelLabel` shows "Level 2" in a round's header.
 - `components/game/RoundResults.tsx`: the results screen with the party and "Let's remember these".
@@ -265,7 +304,8 @@ Rules:
 
 1. Add an entry to `src/lib/games.ts`.
 2. Build it in `src/games/<slug>/` with an `index.ts` that exports the component (a client component with `"use client"`).
-3. Map the slug to the component in `src/games/index.ts` and set the game's `status` to `"ready"`.
+3. Say what each level pays with a `rewardFor` in its `logic/config.ts` (see "Coins"), and list it in `src/games/rewards.test.ts`.
+4. Map the slug to the component in `src/games/index.ts` and set the game's `status` to `"ready"`.
 
 ## Installing as an app (PWA)
 

@@ -1,22 +1,28 @@
 import { Fragment, useLayoutEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { earnCoins, type Award } from "@/lib/coins/use-coins";
+import type { Reward } from "@/lib/coins/wallet";
+import type { QuizOutcome } from "@/lib/quiz";
 
-type Screen<R> = { name: "setup" } | { name: "play" } | { name: "results"; result: R };
+type Screen<R> = { name: "setup" } | { name: "play" } | { name: "results"; result: R; award: Award };
 
 type GameFlowProps<S, R> = {
   defaultSettings: S;
+  /** What a round pays, if enough answers are right. */
+  rewardFor: (settings: S) => Reward;
   /** Leave out for a game with nothing to pick: it starts straight on a round. */
   setup?: (initial: S, onStart: (settings: S) => void) => ReactNode;
   /** Rendered fresh for every round. */
   play: (settings: S, onFinish: (result: R) => void, onQuit: () => void) => ReactNode;
-  results: (settings: S, result: R, onPlayAgain: () => void, onChangeGame: () => void) => ReactNode;
+  results: (settings: S, result: R, award: Award, onPlayAgain: () => void, onChangeGame: () => void) => ReactNode;
 };
 
 /**
  * The setup → play → results flow every game uses. `S` is the game's
  * settings and `R` is whatever its play screen hands to its results screen.
+ * The `outcomes` in it decide whether the round pays coins.
  * Without `setup`, quitting a round starts a new one.
  */
-export function GameFlow<S, R>({ defaultSettings, setup, play, results }: GameFlowProps<S, R>) {
+export function GameFlow<S, R extends { outcomes: QuizOutcome[] }>({ defaultSettings, rewardFor, setup, play, results }: GameFlowProps<S, R>) {
   const firstScreen: Screen<R> = setup ? { name: "setup" } : { name: "play" };
   const [settings, setSettings] = useState(defaultSettings);
   const [screen, setScreen] = useState<Screen<R>>(firstScreen);
@@ -46,6 +52,10 @@ export function GameFlow<S, R>({ defaultSettings, setup, play, results }: GameFl
     show({ name: "play" });
   }
 
+  function finishRound(result: R) {
+    show({ name: "results", result, award: earnCoins(rewardFor(settings), result.outcomes) });
+  }
+
   const toSetup = () => (setup ? show({ name: "setup" }) : startRound());
 
   switch (screen.name) {
@@ -59,11 +69,11 @@ export function GameFlow<S, R>({ defaultSettings, setup, play, results }: GameFl
       // A new key gives a fresh round (new questions, reset state).
       return (
         <Fragment key={round}>
-          {play(settings, (result) => show({ name: "results", result }), toSetup)}
+          {play(settings, finishRound, toSetup)}
         </Fragment>
       );
     case "results":
-      return results(settings, screen.result, () => startRound(), toSetup);
+      return results(settings, screen.result, screen.award, () => startRound(), toSetup);
   }
 }
 

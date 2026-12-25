@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { ChoiceTile } from "@/components/ChoiceTile";
+import { RewardBadge, RewardNote } from "@/components/game/RewardBadge";
 import { Button } from "@/components/ui/button";
-import { TARGETS, type Target } from "../logic/config";
+import { rewardFor, TARGETS, type Target } from "../logic/config";
 
 type SetupScreenProps = {
   initial: Target;
@@ -20,10 +21,13 @@ export function SetupScreen({ initial, onStart }: SetupScreenProps) {
             <ChoiceTile key={t} selected={target === t} onClick={() => setTarget(t)}>
               <span className="text-lg font-bold">Make</span>
               <span className="text-5xl font-bold text-primary">{t}</span>
+              <RewardBadge reward={rewardFor(t)} />
             </ChoiceTile>
           ))}
         </div>
       </section>
+
+      <RewardNote reward={rewardFor(target)} />
 
       <Button size="lg" className="h-16 rounded-full text-2xl font-bold shadow-md" onClick={() => onStart(target)}>
         Start!

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { MobileNav } from "@/components/MobileNav";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { InstallPromptListener } from "@/lib/install/use-install-prompt";
@@ -46,6 +47,9 @@ export const viewport: Viewport = {
   themeColor: site.themeColor,
   width: "device-width",
   initialScale: 1,
+  // Makes the safe-area insets real numbers instead of 0, so MobileNav can stay
+  // clear of the iPhone home indicator. globals.css keeps the sides clear.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -55,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-4 sm:py-8">{children}</main>
         <SiteFooter />
+        <MobileNav />
         <InstallPromptListener />
       </body>
     </html>

@@ -1,6 +1,8 @@
 import { useEffect } from "react";
+import { AwardBanner } from "@/components/game/AwardBanner";
 import { Button } from "@/components/ui/button";
 import { celebrate, stopCelebrations } from "@/lib/celebrate";
+import type { Award } from "@/lib/coins/use-coins";
 import { playWinSong } from "@/lib/sounds";
 import { cn } from "@/lib/utils";
 import { isPerfect } from "../logic/round";
@@ -11,6 +13,7 @@ type ResultsScreenProps = {
   countBy: number;
   sequence: number[];
   outcomes: Outcome[];
+  award: Award;
   onPlayAgain: () => void;
   onChangeGame: () => void;
 };
@@ -18,7 +21,7 @@ type ResultsScreenProps = {
 const PARTY_EMOJI = ["🎉", "🎊", "⭐", "🌈", "🎈"];
 const PERFECT_EMOJI = ["🏆", "⭐", "🎉", "🎊", "🌟"];
 
-export function ResultsScreen({ countBy, sequence, outcomes, onPlayAgain, onChangeGame }: ResultsScreenProps) {
+export function ResultsScreen({ countBy, sequence, outcomes, award, onPlayAgain, onChangeGame }: ResultsScreenProps) {
   const perfect = isPerfect(outcomes);
   const firstTry = outcomes.filter((o) => o === "first-try").length;
   const emoji = perfect ? PERFECT_EMOJI : PARTY_EMOJI;
@@ -51,6 +54,8 @@ export function ResultsScreen({ countBy, sequence, outcomes, onPlayAgain, onChan
           {!perfect && ` ${firstTry} of ${outcomes.length} on the first try.`}
         </p>
       </div>
+
+      <AwardBanner award={award} />
 
       <ol className="grid w-full grid-cols-6 gap-2" aria-label="Your numbers">
         {sequence.map((n, i) => (

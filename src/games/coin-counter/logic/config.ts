@@ -1,5 +1,6 @@
 /** Tunable game settings. Change numbers here, not in the logic or UI. */
 import type { LevelId } from "@/components/game/levels";
+import type { Reward } from "@/lib/coins/wallet";
 
 export const QUESTIONS_PER_ROUND = 10;
 export const MAX_TRIES = 2;
@@ -31,3 +32,8 @@ export const LEVELS: Record<LevelId, LevelConfig> = {
   medium: { coins: ["dime", "nickel", "penny"], minCoins: 3, maxCoins: 7, maxTotal: 70 },
   hard: { coins: ["quarter", "dime", "nickel", "penny"], minCoins: 3, maxCoins: 8, maxTotal: 99 },
 };
+
+/** The coins each level pays. */
+export function rewardFor(level: LevelId): Reward {
+  return { id: `coin-counter:${level}`, difficulty: level };
+}

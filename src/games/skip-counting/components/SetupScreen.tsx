@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { ChoiceTile } from "@/components/ChoiceTile";
+import { RewardBadge, RewardNote } from "@/components/game/RewardBadge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { COUNT_BY_CHOICES, STEPS } from "../logic/config";
+import { COUNT_BY_CHOICES, rewardFor, STEPS } from "../logic/config";
 import { multiplesOf } from "../logic/sequence";
 import type { GameSettings } from "../logic/types";
 import { COUNT_BY_COLORS, plural } from "./styles";
@@ -36,15 +37,19 @@ export function SetupScreen({ initial, onStart }: SetupScreenProps) {
                 <span className="sr-only">Count by {n}: </span>
                 {multiplesOf(n, 3).join(", ")}…
               </span>
+              <RewardBadge reward={rewardFor({ countBy: n })} />
             </ChoiceTile>
           ))}
         </div>
       </section>
 
-      <p className="text-center text-xl font-semibold" aria-live="polite">
-        Count by <span className="text-primary">{plural(countBy)}</span> all the way to{" "}
-        <span className="text-primary tabular-nums">{countBy * STEPS}</span>!
-      </p>
+      <div className="flex flex-col gap-2">
+        <p className="text-center text-xl font-semibold" aria-live="polite">
+          Count by <span className="text-primary">{plural(countBy)}</span> all the way to{" "}
+          <span className="text-primary tabular-nums">{countBy * STEPS}</span>!
+        </p>
+        <RewardNote reward={rewardFor({ countBy })} />
+      </div>
 
       <Button
         size="lg"

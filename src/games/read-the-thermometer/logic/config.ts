@@ -1,4 +1,5 @@
 /** Tunable game settings. Change numbers here, not in the logic or UI. */
+import type { Reward } from "@/lib/coins/wallet";
 
 export const QUESTIONS_PER_ROUND = 10;
 export const MAX_TRIES = 2;
@@ -22,3 +23,6 @@ export const LABEL_EVERY = 20;
 
 /** Lines that are a multiple of this are longer (like a ruler). */
 export const MAJOR_EVERY = 10;
+
+/** The coins a round pays. 0–100° with a number only every 20° is as hard as a Level 3. */
+export const REWARD: Reward = { id: "read-the-thermometer", difficulty: "hard" };

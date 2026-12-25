@@ -80,6 +80,11 @@ export function isPerfect(outcomes: QuizOutcome[]): boolean {
   return outcomes.length > 0 && outcomes.every((o) => o === "first-try");
 }
 
+/** How many questions the player got right, on the first try or after a miss. */
+export function countRight(outcomes: QuizOutcome[]): number {
+  return outcomes.filter((o) => o !== "revealed").length;
+}
+
 function check(state: QuizState): QuizState {
   if (matches(state.input, currentAnswer(state))) {
     const outcome: QuizOutcome = state.tries === 0 ? "first-try" : "second-try";

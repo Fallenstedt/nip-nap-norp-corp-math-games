@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createQuiz, isPerfect, matches, quizReducer, type QuizAction, type QuizState } from "./quiz";
+import { countRight, createQuiz, isPerfect, matches, quizReducer, type QuizAction, type QuizState } from "./quiz";
 
 const run = (state: QuizState, ...actions: QuizAction[]) => actions.reduce(quizReducer, state);
 const type = (text: string): QuizAction[] => [...text].map((digit) => ({ type: "digit", digit }));
@@ -77,5 +77,12 @@ describe("isPerfect", () => {
     expect(isPerfect(["first-try", "first-try"])).toBe(true);
     expect(isPerfect(["first-try", "second-try"])).toBe(false);
     expect(isPerfect([])).toBe(false);
+  });
+});
+
+describe("countRight", () => {
+  it("counts both tries, but not answers that were shown", () => {
+    expect(countRight(["first-try", "second-try", "revealed", "first-try"])).toBe(3);
+    expect(countRight([])).toBe(0);
   });
 });

@@ -1,6 +1,8 @@
 "use client";
 
 import { useLayoutEffect, useState } from "react";
+import { earnCoins, type Award } from "@/lib/coins/use-coins";
+import { rewardFor } from "./logic/config";
 import type { GameSettings, Outcome, Question } from "./logic/types";
 import { PlayScreen } from "./components/PlayScreen";
 import { ResultsScreen } from "./components/ResultsScreen";
@@ -9,7 +11,7 @@ import { SetupScreen } from "./components/SetupScreen";
 type Screen =
   | { name: "setup" }
   | { name: "play"; round: number }
-  | { name: "results"; questions: Question[]; outcomes: Outcome[] };
+  | { name: "results"; questions: Question[]; outcomes: Outcome[]; award: Award };
 
 const DEFAULT_SETTINGS: GameSettings = { operation: "add", level: "easy" };
 
@@ -52,7 +54,9 @@ export function MysteryNumberGame() {
           // A new key gives a fresh set of questions each round.
           key={screen.round}
           settings={settings}
-          onFinish={(questions, outcomes) => show({ name: "results", questions, outcomes })}
+          onFinish={(questions, outcomes) =>
+            show({ name: "results", questions, outcomes, award: earnCoins(rewardFor(settings), outcomes) })
+          }
           onQuit={() => show({ name: "setup" })}
         />
       );
@@ -62,6 +66,7 @@ export function MysteryNumberGame() {
         <ResultsScreen
           questions={screen.questions}
           outcomes={screen.outcomes}
+          award={screen.award}
           onPlayAgain={() => startRound()}
           onChangeGame={() => show({ name: "setup" })}
         />

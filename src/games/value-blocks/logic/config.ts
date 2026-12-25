@@ -1,5 +1,6 @@
 /** Tunable game settings. Change numbers here, not in the logic or UI. */
 import type { LevelId } from "@/components/game/levels";
+import type { Reward } from "@/lib/coins/wallet";
 
 export const QUESTIONS_PER_ROUND = 10;
 /** Wrong answers allowed per box before it's filled in. */
@@ -43,3 +44,8 @@ export const LEVELS: Record<LevelId, LevelConfig> = {
     minWithEmpty: 3,
   },
 };
+
+/** The coins each level pays. */
+export function rewardFor(level: LevelId): Reward {
+  return { id: `value-blocks:${level}`, difficulty: level };
+}

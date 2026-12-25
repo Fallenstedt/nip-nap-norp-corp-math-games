@@ -2,12 +2,15 @@ import { useEffect, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { celebrate, stopCelebrations } from "@/lib/celebrate";
+import type { Award } from "@/lib/coins/use-coins";
 import { playWinSong } from "@/lib/sounds";
 import { isPerfect, type QuizOutcome } from "@/lib/quiz";
 import { cn } from "@/lib/utils";
+import { AwardBanner } from "./AwardBanner";
 
 type RoundResultsProps = {
   outcomes: QuizOutcome[];
+  award: Award;
   /** Answers to look at again (shown under "Let's remember these:"). */
   review?: ReactNode[];
   onPlayAgain: () => void;
@@ -25,7 +28,7 @@ const OUTCOME_LOOK: Record<QuizOutcome, { dot: string; mark: string; label: stri
 };
 
 /** End-of-round screen: a party, the score, and answers to remember. */
-export function RoundResults({ outcomes, review = [], onPlayAgain, onChangeGame, changeLabel = "Change game" }: RoundResultsProps) {
+export function RoundResults({ outcomes, award, review = [], onPlayAgain, onChangeGame, changeLabel = "Change game" }: RoundResultsProps) {
   const perfect = isPerfect(outcomes);
   const firstTry = outcomes.filter((o) => o === "first-try").length;
   const emoji = perfect ? PERFECT_EMOJI : PARTY_EMOJI;
@@ -59,6 +62,8 @@ export function RoundResults({ outcomes, review = [], onPlayAgain, onChangeGame,
             : `${firstTry} of ${outcomes.length} right on the first try.`}
         </p>
       </div>
+
+      <AwardBanner award={award} />
 
       <ol className="flex flex-wrap justify-center gap-2" aria-label="Your answers">
         {outcomes.map((outcome, i) => (
