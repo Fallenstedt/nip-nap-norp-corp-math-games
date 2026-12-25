@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs><pattern id="w" width="80" height="80" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="5" fill="#d8f0ec"/><circle cx="60" cy="60" r="5" fill="#d8f0ec"/></pattern><clipPath id="g"><rect x="96" y="106" width="248" height="248" rx="10"/></clipPath></defs>
+  <path fill="#b9e0dc" d="M0 0H1000V800H0Z"/><path fill="url(#w)" d="M0 0H1000V560H0Z"/>
+  <path fill="#e8b47c" d="M0 566H1000V800H0Z"/>
+  <path stroke="#d39a5e" stroke-width="5" d="M0 612H1000M0 668H1000M0 734H1000M150 566L120 612M430 566L420 612M720 566L735 612M300 612L275 668M590 612L595 668M880 612L915 668M120 668L70 734M450 668L436 734M770 668L805 734M260 734L225 800M620 734L632 800M940 734L975 800"/>
+  <path fill="#fffaf0" stroke="#8fbdb8" stroke-width="5" d="M-10 532H1010V570H-10Z"/><path stroke="#d5e6e0" stroke-width="5" d="M0 548H1000"/>
+  <rect x="82" y="92" width="276" height="276" rx="16" fill="#fffaf0" stroke="#7fb0ab" stroke-width="6"/>
+  <g clip-path="url(#g)"><path fill="#9bdcf5" d="M90 100H350V360H90Z"/><circle cx="296" cy="158" r="26" fill="#ffe27a"/><path fill="#fff" d="M118 190C118 174 138 170 146 180C152 164 178 166 180 184C194 182 198 200 184 204H128C116 204 112 194 118 190Z"/>
+    <path fill="#7cb8d6" d="M90 360V280H126V252H160V290H190V236H226V300H252V262H290V286H316V248H350V360Z"/><path fill="#d5f0fb" d="M136 266h10v12h-10zM202 252h10v12h-10zM202 278h10v12h-10zM266 278h10v12h-10zM326 264h10v12h-10zM100 296h10v12h-10z"/><path fill="#7ac27a" d="M90 360V328C130 306 170 330 210 322C260 306 310 326 350 316V360Z"/></g>
+  <path stroke="#fffaf0" stroke-width="12" d="M220 106V354M96 230H344"/><rect x="96" y="106" width="248" height="248" rx="10" stroke="#7fb0ab" stroke-width="5"/>
+  <path fill="#fffaf0" stroke="#7fb0ab" stroke-width="6" d="M66 366H374V392H66Z"/>
+  <path stroke="#c98d55" stroke-width="12" d="M36 76H404"/><circle cx="34" cy="76" r="10" fill="#c98d55"/><circle cx="406" cy="76" r="10" fill="#c98d55"/>
+  <path fill="#f59a86" stroke="#cf6f5d" stroke-width="5" d="M50 78H142C140 170 118 250 70 300C76 330 74 370 66 410H42C48 300 50 190 50 78ZM390 78H298C300 170 322 250 370 300C364 330 366 370 374 410H398C392 300 390 190 390 78Z"/>
+  <path stroke="#fcd34d" stroke-width="10" d="M46 298C56 306 66 304 74 296M394 298C384 306 374 304 366 296"/>
+</svg>

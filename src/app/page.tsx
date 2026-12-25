@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { GameGrid } from "@/components/GameGrid";
+import { BillBanner } from "@/games/dress-up/BillBanner";
 import { site } from "@/lib/site";
 
 export default function Home() {
@@ -34,6 +35,8 @@ export default function Home() {
           </Button>
         </div>
       </section>
+
+      <BillBanner />
 
       <section className="flex flex-col gap-4">
         <h2 className="text-2xl font-bold">Games</h2>

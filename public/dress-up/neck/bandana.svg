@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3b1406" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" viewBox="-104 88 204 158">
+  <defs><path id="a" d="M-88 100C-48 134 42 136 84 102C94 112 94 124 88 132C62 176 26 216 -4 236C-36 214 -72 172 -94 128C-98 118 -96 108 -88 100Z"/><clipPath id="c"><use href="#a"/></clipPath></defs>
+  <use href="#a" fill="#3f8ee0"/>
+  <g clip-path="url(#c)" stroke="none"><path d="M100 90C80 160 40 200 -4 244L60 240Z" fill="#2b68b5"/><g fill="#fff"><circle cx="-50" cy="140" r="7"/><circle cx="-14" cy="148" r="7"/><circle cx="22" cy="148" r="7"/><circle cx="56" cy="138" r="7"/><circle cx="-34" cy="170" r="7"/><circle cx="2" cy="180" r="7"/><circle cx="36" cy="172" r="7"/><circle cx="-14" cy="204" r="7"/></g>
+  <path d="M-100 122C-52 152 46 154 96 124V96H-100Z" fill="#fff" opacity=".22"/></g>
+  <path d="M-92 124C-50 154 46 156 90 126" stroke-width="6"/>
+  <use href="#a"/>
+</svg>

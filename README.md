@@ -32,6 +32,7 @@ src/
     page.tsx              Home page
     manifest.ts           PWA web app manifest (served at /manifest.webmanifest)
     not-found.tsx         404 page
+    dress-up/page.tsx     Dress up Bill
     games/
       page.tsx            List of all games
       [slug]/page.tsx     Individual game page (static per game)
@@ -45,6 +46,7 @@ src/
     what-time/            What Time Is It?
     read-the-thermometer/ Read the Thermometer
     value-blocks/         Value Blocks
+    dress-up/             Where the coins go (see "Dress Up")
   components/             Shared UI (SiteHeader, MobileNav, SiteFooter, GameCard,
                           GameGrid, NumberPad and ChoiceTile used by the games)
     game/                 Building blocks for games (see "Shared game pieces")
@@ -56,13 +58,17 @@ src/
     utils.ts              cn() class-name helper used by shadcn components
     celebrate.ts          Confetti celebrations (wraps canvas-confetti)
     coins/                Coins for finishing rounds (see "Coins")
+    saved-store.ts        A value kept in localStorage, for useSyncExternalStore
     quiz.ts               Shared one-question-at-a-time round reducer
     random.ts             randomInt / pick / shuffle / uniqueItems
 public/
   icons/logo.jpg          The logo — the source for every icon below
   icons/                  Round logo, PWA icons and Apple touch icon (generated)
   splash/                 iOS launch screens (generated)
+  sprites/                Sheets with all of Bill's poses — the source for dress-up/pose
+  dress-up/               Pictures for Dress Up: poses (generated), clothes, places, decorations
 scripts/make-icons.mjs    Makes the icons, favicon and launch screens from the logo
+scripts/cut-bill.mjs      Cuts Bill's poses out of the sheets
 ```
 
 ## UI components (shadcn/ui)
@@ -105,13 +111,14 @@ The bar stays clear of the iPhone home indicator with `env(safe-area-inset-botto
 
 A round with at least 8 right answers pays coins: 1 for an easy level, 2 for medium, 3 for hard. Second tries count; answers the game had to show don't. After a round with too few, the player can try again right away.
 
-Once a level has paid, it doesn't pay again for 24 hours. Every level waits on its own, so there's another one to try. There's nothing to spend coins on yet.
+Once a level has paid, it doesn't pay again for 24 hours. Every level waits on its own, so there's another one to try. Players spend their coins in [Dress Up](#dress-up).
 
 ```
 lib/coins/
   wallet.ts               Pure TypeScript, unit-tested: what a level pays, the right answers it takes,
-                          the 24-hour wait — tweak them here
-  use-coins.ts            Saves the wallet in localStorage; earnCoins(), useCoins(), useMinutesLeft()
+                          the 24-hour wait, buying things — tweak them here
+  use-coins.ts            Saves the wallet in localStorage; earnCoins(), spendCoins(), useWallet(),
+                          useCoins(), useMinutesLeft()
 components/
   CoinBalance.tsx         The count in the site header
   game/RewardBadge.tsx    What a level pays, on the setup screens
@@ -131,7 +138,66 @@ Each game says what its levels pay in its `logic/config.ts`, as a `Reward`: an `
 - **A round needs at least 8 questions**, or it can never pay (`MIN_RIGHT_ANSWERS` in `wallet.ts`; a test checks every game).
 - **Reward ids are saved on players' devices.** Renaming one makes that level pay again early.
 - **Call `earnCoins()` from the handler that ends the round, not from an effect.** An effect runs again when the player comes back to the page. `GameFlow` does this for the games that use it.
+- **What the player bought is in the wallet too.** Coins and purchases are saved in one go, so nobody can pay for something and not get it.
 - **Coins stay in one browser on one device.** On an iPhone, Safari and the installed app each have their own.
+
+## Dress Up
+
+At `/dress-up`, players spend coins on clothes and poses for Bill, places to go, and decorations for each place. They can try on anything, but it's only saved once they buy it.
+
+```
+src/games/dress-up/
+  index.ts                Public export (DressUpGame)
+  DressUpGame.tsx         Trying things on, buying them, moving them
+  BillBanner.tsx          The link on the home page, with Bill just as the player left things
+  use-look.ts             Saves Bill's look in localStorage
+  logic/                  Pure TypeScript, unit-tested
+    catalog.ts            Everything there is and what it costs — tweak the game here
+    look.ts               What Bill wears and what's in each place
+    *.test.ts
+  components/
+    Stage.tsx             The place with everything in it
+    Bill.tsx              Bill in a pose, dressed up
+    Movable.tsx           Moving things with a finger, the mouse or the arrow keys
+    Shelf.tsx             The tabs and tiles
+    BuyBar.tsx            The name of the thing, the sum and the Buy button
+    Price.tsx             A coin and a number
+    hop.ts                The little jump when something is tapped or put on
+```
+
+Rules:
+
+- Bill wears one hat, one pair of glasses, one thing around the neck and one on the back.
+- Every place has its own decorations. Something that's bought once can go in all of them.
+- A thing that's moved comes to the front, like a sticker. That's how Bill gets onto the sofa (move Bill) or into the bath (move the bath). Rugs, pictures and lights are `flat`: they stay behind everything else.
+- Ids in the catalog are saved on players' devices. Renaming one takes the thing away from everyone who bought it.
+- It isn't in `src/lib/games.ts`: that's the list of math games, which pay coins.
+
+### Adding something to buy
+
+1. Draw it as an SVG and save it as `public/dress-up/<kind>/<id>.svg`.
+2. Add a line to `src/games/dress-up/logic/catalog.ts`. `npm test` checks that the picture is there and that the measurements match.
+
+**Clothes** (`hat`, `face`, `neck`, `back`) are drawn once and fit all 16 poses. Bill's head is the same drawing in every pose, so a pose only says where the head is and how far it leans. Draw for a Bill who looks left, with (0, 0) in the middle of the head. The picture's `viewBox` is its `box` in the catalog.
+
+| Part of Bill   | Where                             |
+| -------------- | --------------------------------- |
+| Head           | a circle with a radius of 130     |
+| Eyes           | (−86, −11) and (38, −2)           |
+| Edge of a hat  | about y = −72                     |
+| Neck           | (−5, 128)                         |
+
+**Decorations** (`decor`) have a `viewBox` of `0 0 width height`, which is their `size` in the catalog; `start` is where the middle of the bottom edge goes. A place is 1000 × 800 and Bill is about 450 high.
+
+**Places** (`place`) are 1000 × 800, in soft colours and without dark outlines, so that Bill and the furniture stand out.
+
+**Poses** (`pose`) are cut from the sheets in `public/sprites/`. After changing a sheet, run `node scripts/cut-bill.mjs`.
+
+To match Bill, use flat colours with one shade and one highlight, and a round `#3b1406` outline (8 wide on clothes, 6 on decorations). The emoji rule in `AGENTS.md` goes for these pictures too: objects only, no faces or animals.
+
+### Why there's no game engine
+
+The game is pictures on top of each other that can be dragged. HTML and SVG do that on their own, stay sharp on every screen, and work with a keyboard and a screen reader. [Phaser](https://phaser.io) (4.3) would add about 400 KB of JavaScript (gzipped) to a page that loads 190 KB of it now. The rules in `logic/` don't know how anything is drawn, so an engine can still be added if the game grows into something with physics or lots of moving parts.
 
 ## Celebrations
 

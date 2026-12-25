@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { QuizOutcome } from "@/lib/quiz";
-import { MIN_RIGHT_ANSWERS, type Reward, type Wallet } from "./wallet";
+import { MIN_RIGHT_ANSWERS, type ForSale, type Reward, type Wallet } from "./wallet";
 
 const easy: Reward = { id: "coin-counter:easy", difficulty: "easy" };
 const hard: Reward = { id: "coin-counter:hard", difficulty: "hard" };
@@ -64,7 +64,7 @@ describe("earnCoins", () => {
   it("adds to coins earned in another tab instead of replacing them", async () => {
     const { earnCoins, STORAGE_KEY } = await openPage();
     earnCoins(easy, ENOUGH);
-    const otherTab: Wallet = { coins: 10, paidAt: { [hard.id]: Date.now() } };
+    const otherTab: Wallet = { coins: 10, paidAt: { [hard.id]: Date.now() }, owned: [] };
     storage.set(STORAGE_KEY, JSON.stringify(otherTab));
 
     expect(earnCoins(hard, ENOUGH).result).toBe("waiting");
@@ -80,6 +80,31 @@ describe("earnCoins", () => {
     const { earnCoins } = await openPage();
     expect(earnCoins(easy, ENOUGH).result).toBe("paid");
     expect(earnCoins(easy, ENOUGH).result).toBe("waiting");
+  });
+});
+
+describe("spendCoins", () => {
+  const bow: ForSale = { id: "hat/bow", price: 1 };
+  const crown: ForSale = { id: "hat/crown", price: 15 };
+
+  it("pays once, and remembers after the page is closed", async () => {
+    const first = await openPage();
+    first.earnCoins(hard, ENOUGH);
+    expect(first.spendCoins(bow)).toBe(true);
+    expect(first.spendCoins(bow)).toBe(false);
+
+    const later = await openPage();
+    expect(later.spendCoins(bow)).toBe(false);
+    const saved: Wallet = JSON.parse(storage.get(later.STORAGE_KEY)!);
+    expect(saved).toMatchObject({ coins: 2, owned: [bow.id] });
+  });
+
+  it("doesn't touch the coins when they aren't enough", async () => {
+    const { earnCoins, spendCoins, STORAGE_KEY } = await openPage();
+    earnCoins(hard, ENOUGH);
+    const before = storage.get(STORAGE_KEY);
+    expect(spendCoins(crown)).toBe(false);
+    expect(storage.get(STORAGE_KEY)).toBe(before);
   });
 });
 

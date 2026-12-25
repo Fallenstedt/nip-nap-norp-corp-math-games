@@ -1,6 +1,6 @@
 /**
- * Coins for finishing rounds, as pure functions. Saving them and using them in
- * React is in use-coins.ts.
+ * Coins for finishing rounds and what they buy, as pure functions. Saving them
+ * and using them in React is in use-coins.ts.
  *
  * Every level pays on its own: once it has paid, it pays again COOLDOWN_MS
  * later. Other levels don't have to wait for it.
@@ -34,14 +34,28 @@ export type Reward = {
   difficulty: Difficulty;
 };
 
+/** Something that costs coins. */
+export type ForSale = {
+  /** Saved on the player's device: everyone who bought it loses it if it gets a new id. */
+  id: string;
+  /** 0 is free: everyone has it from the start. */
+  price: number;
+};
+
+/**
+ * Coins and what they bought are saved together, so buying is one write:
+ * nobody can lose coins without getting the thing.
+ */
 export type Wallet = {
   /** Coins the player has now. */
   coins: number;
   /** When each reward last paid (ms since 1970), by reward id. */
   paidAt: Record<string, number>;
+  /** Ids of the things the player bought. */
+  owned: string[];
 };
 
-export const EMPTY_WALLET: Wallet = { coins: 0, paidAt: {} };
+export const EMPTY_WALLET: Wallet = { coins: 0, paidAt: {}, owned: [] };
 
 export function coinsFor(reward: Reward): number {
   return COINS_PER_ROUND[reward.difficulty];
@@ -60,16 +74,28 @@ export function msUntilReady(wallet: Wallet, reward: Reward, now: number): numbe
 export function collect(wallet: Wallet, reward: Reward, now: number): Wallet {
   if (msUntilReady(wallet, reward, now) > 0) return wallet;
   return {
+    ...wallet,
     coins: wallet.coins + coinsFor(reward),
     paidAt: { ...wallet.paidAt, [reward.id]: now },
   };
+}
+
+export function owns(wallet: Wallet, { id, price }: ForSale): boolean {
+  return price === 0 || wallet.owned.includes(id);
+}
+
+/** The wallet after buying `thing`: the same one if it costs too much or the player has it already. */
+export function buy(wallet: Wallet, thing: ForSale): Wallet {
+  if (owns(wallet, thing) || wallet.coins < thing.price) return wallet;
+  return { ...wallet, coins: wallet.coins - thing.price, owned: [...wallet.owned, thing.id] };
 }
 
 /** Reads a saved wallet. A missing or damaged one starts empty. */
 export function parseWallet(saved: string | null): Wallet {
   if (saved === null) return EMPTY_WALLET;
   try {
-    const data: unknown = JSON.parse(saved);
+    // Wallets saved before there was anything to buy have no `owned`.
+    const data: unknown = { owned: [], ...JSON.parse(saved) };
     return isWallet(data) ? data : EMPTY_WALLET;
   } catch {
     return EMPTY_WALLET;
@@ -78,12 +104,14 @@ export function parseWallet(saved: string | null): Wallet {
 
 function isWallet(data: unknown): data is Wallet {
   if (typeof data !== "object" || data === null) return false;
-  const { coins, paidAt } = data as Partial<Record<keyof Wallet, unknown>>;
+  const { coins, paidAt, owned } = data as Partial<Record<keyof Wallet, unknown>>;
   return (
     Number.isInteger(coins) &&
     typeof paidAt === "object" &&
     paidAt !== null &&
-    Object.values(paidAt).every(Number.isFinite)
+    Object.values(paidAt).every(Number.isFinite) &&
+    Array.isArray(owned) &&
+    owned.every((id) => typeof id === "string")
   );
 }
 

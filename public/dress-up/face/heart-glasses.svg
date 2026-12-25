@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3b1406" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" viewBox="-146 -66 284 126">
+  <defs>
+    <path id="h" d="M0 46C-46 14 -54 -8 -50 -26C-44 -50 -12 -50 0 -26C12 -50 44 -50 50 -26C54 -8 46 14 0 46Z"/>
+    <path id="i" d="M0 28C-28 8 -34 -8 -31 -18C-27 -32 -8 -30 0 -10C8 -30 27 -32 31 -18C34 -8 28 8 0 28Z"/>
+  </defs>
+  <path d="M-52 -18C-40 -28 -26 -28 -12 -18" stroke-width="19"/><path d="M-52 -18C-40 -28 -26 -28 -12 -18" stroke="#ed4b62" stroke-width="6"/>
+  <path d="M92 -16L130 -22" stroke-width="16"/>
+  <g transform="translate(-88 -2) scale(.88 1.04)"><path d="M0 46C-46 14 -54 -8 -50 -26C-44 -50 -12 -50 0 -26C12 -50 44 -50 50 -26C54 -8 46 14 0 46ZM0 28C28 8 34 -8 31 -18C27 -32 8 -30 0 -10C-8 -30 -27 -32 -31 -18C-34 -8 -28 8 0 28Z" fill="#ed4b62" fill-rule="evenodd" stroke="none"/><use href="#i" fill="#ffb3c8" fill-opacity=".4" stroke-width="6"/><use href="#h"/></g>
+  <g transform="translate(40 2) scale(1.12 1.16)"><path d="M0 46C-46 14 -54 -8 -50 -26C-44 -50 -12 -50 0 -26C12 -50 44 -50 50 -26C54 -8 46 14 0 46ZM0 28C28 8 34 -8 31 -18C27 -32 8 -30 0 -10C-8 -30 -27 -32 -31 -18C-34 -8 -28 8 0 28Z" fill="#ed4b62" fill-rule="evenodd" stroke="none"/><use href="#i" fill="#ffb3c8" fill-opacity=".4" stroke-width="5.5"/><use href="#h" stroke-width="7"/></g>
+  <path d="M4 -33C8 -39 15 -41 21 -39M-122 -32C-118 -38 -112 -39 -107 -37" stroke="#ffc4cd" stroke-width="6"/>
+</svg>

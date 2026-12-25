@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3b1406" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" viewBox="-206 -222 412 172">
+  <defs><path id="a" d="M-84 -84C-92 -150 -76 -208 -42 -212C-20 -214 -12 -196 4 -196C20 -196 30 -214 52 -210C84 -202 98 -148 90 -82Z"/><clipPath id="c"><use href="#a"/></clipPath></defs>
+  <use href="#a" fill="#c98345"/>
+  <g clip-path="url(#c)" stroke="none">
+    <path d="M100 -70C80 -120 82 -170 40 -214L110 -220Z" fill="#a3612a"/>
+    <path d="M-70 -130C-72 -160 -64 -186 -48 -198L-38 -190C-50 -176 -56 -154 -54 -128Z" fill="#e5ad74"/>
+    <path d="M-100 -126C-40 -142 50 -142 110 -124V-80H-100Z" fill="#ed5a4a"/>
+  </g>
+  <path d="M-86 -124C-40 -139 50 -139 92 -122" /><path d="M4 -196C-2 -180 -4 -168 2 -154" stroke="#8a4e1e" stroke-width="7"/>
+  <use href="#a"/>
+  <path d="M-86 -96C-130 -98 -160 -112 -172 -132C-180 -144 -197 -140 -198 -124C-198 -84 -124 -58 0 -58C126 -58 198 -86 198 -128C197 -144 180 -146 172 -134C160 -114 134 -98 92 -94C36 -112 -34 -112 -86 -96Z" fill="#c98345"/>
+  <path d="M-178 -112C-150 -84 -90 -72 -30 -70" stroke="#e5ad74" stroke-width="7"/>
+  <path d="M4 -132L9 -121L21 -120L12 -112L15 -100L4 -106L-7 -100L-4 -112L-13 -120L-1 -121Z" fill="#fcd34d" stroke-width="6"/>
+</svg>
