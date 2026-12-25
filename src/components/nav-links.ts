@@ -1,4 +1,4 @@
-import { Download, Gamepad2, House, type LucideIcon } from "lucide-react";
+import { Download, Gamepad2, House, Shirt, type LucideIcon } from "lucide-react";
 
 type NavLink = { href: string; label: string; icon: LucideIcon };
 
@@ -6,5 +6,6 @@ type NavLink = { href: string; label: string; icon: LucideIcon };
 export const NAV_LINKS: NavLink[] = [
   { href: "/", label: "Home", icon: House },
   { href: "/games", label: "Games", icon: Gamepad2 },
+  { href: "/dress-up", label: "Dress Up", icon: Shirt },
   { href: "/install", label: "Install", icon: Download },
 ];

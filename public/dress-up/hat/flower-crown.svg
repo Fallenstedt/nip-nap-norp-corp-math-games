@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3b1406" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" viewBox="-140 -158 282 116">
+  <defs>
+    <g id="f"><path d="M0 -25C10 -25 14 -16 11 -9C18 -13 27 -7 25 2C23 10 15 12 9 9C13 16 9 25 0 25C-9 25 -13 16 -9 9C-15 12 -23 10 -25 2C-27 -7 -18 -13 -11 -9C-14 -16 -10 -25 0 -25Z"/><circle r="8" fill="#fcd34d" stroke-width="5"/></g>
+    <path id="l" d="M0 0C10 -18 30 -20 40 -10C30 6 12 8 0 0Z" fill="#7cc05a"/>
+  </defs>
+  <path d="M-114 -72C-60 -120 64 -122 118 -66" stroke-width="20"/><path d="M-114 -72C-60 -120 64 -122 118 -66" stroke="#7cc05a" stroke-width="7"/>
+  <g stroke-width="6">
+    <use href="#l" transform="translate(-92 -88) rotate(-70)"/><use href="#l" transform="translate(-48 -108) rotate(-60)"/><use href="#l" transform="translate(28 -112) rotate(-50)"/><use href="#l" transform="translate(76 -96) rotate(-30)"/><use href="#l" transform="translate(-70 -90) rotate(100)"/><use href="#l" transform="translate(56 -92) rotate(60)"/>
+    <use href="#f" x="-108" y="-76" fill="#fff"/><use href="#f" transform="translate(-68 -101) scale(1.1)" fill="#f78fa7"/><use href="#f" x="-22" y="-114" fill="#8ed0f0"/><use href="#f" transform="translate(28 -114) scale(1.14)" fill="#fff"/><use href="#f" x="74" y="-97" fill="#f78fa7"/><use href="#f" x="112" y="-70" fill="#c5a3ef"/>
+  </g>
+</svg>

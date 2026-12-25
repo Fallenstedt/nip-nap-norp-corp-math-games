@@ -149,6 +149,11 @@
   @keyframes rise {
     from { transform: scaleY(0); }
   }
+  /* Bill standing still (pair with origin-bottom). */
+  --animate-breathe: breathe 3s ease-in-out infinite;
+  @keyframes breathe {
+    50% { transform: scaleY(1.015); }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3b1406" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 420 450">
+  <path d="M210 60V442" stroke-width="20"/><path d="M210 60V436" stroke="#fff3d6" stroke-width="8"/>
+  <defs><path id="a" d="M8 186C20 76 108 22 210 22C312 22 400 76 412 186C390 166 354 166 330 190C300 164 262 164 238 194C224 184 196 184 182 194C158 164 120 164 90 190C66 166 30 166 8 186Z"/><clipPath id="c"><use href="#a"/></clipPath></defs>
+  <use href="#a" fill="#fff"/>
+  <g clip-path="url(#c)"><path d="M210 16C110 40 40 110 6 200H92C100 120 140 60 210 16Z" fill="#ed5a4a" stroke-width="5"/><path d="M210 16C186 70 178 130 180 206H240C242 130 234 70 210 16Z" fill="#ed5a4a" stroke-width="5"/><path d="M210 16C310 40 380 110 414 200H328C320 120 280 60 210 16Z" fill="#ed5a4a" stroke-width="5"/><path d="M340 60C390 100 410 150 414 200H380C370 150 360 100 340 60Z" fill="#3b1406" opacity=".12" stroke="none"/></g>
+  <use href="#a"/><circle cx="210" cy="16" r="10" fill="#fcd34d"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3b1406" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 -8 300 234">
+  <path d="M60 62V18M150 40V-2M240 62V18" stroke-width="5"/><path d="M60 18L88 28L60 40Z" fill="#ed5a4a" stroke-width="5"/><path d="M150 4L180 14L150 26Z" fill="#58b7de" stroke-width="5"/><path d="M240 18L268 28L240 40Z" fill="#ed5a4a" stroke-width="5"/>
+  <path d="M106 210V44H120V56H136V44H164V56H180V44H194V210Z" fill="#f7d88f"/>
+  <path d="M26 210V66H40V80H52V66H68V80H80V66H94V120H206V66H220V80H232V66H248V80H260V66H274V210Z" fill="#f3cd7c"/>
+  <path d="M74 84H92V206H74ZM254 84H272V206H254Z" fill="#dcab58" stroke="none"/><path d="M94 122V206M206 122V206" stroke-width="5"/>
+  <path d="M126 210V168C126 138 174 138 174 168V210Z" fill="#8a5a2e"/><path d="M52 112C52 100 68 100 68 112V128H52ZM232 112C232 100 248 100 248 112V128H232ZM142 78C142 66 158 66 158 78V94H142Z" fill="#8a5a2e" stroke-width="5"/>
+  <path d="M6 218C20 196 50 204 70 206C120 200 180 200 230 206C256 200 286 198 294 218C200 224 100 224 6 218Z" fill="#f7d88f"/>
+</svg>

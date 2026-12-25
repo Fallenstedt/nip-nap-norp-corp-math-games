@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3b1406" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" viewBox="-142 -256 288 208">
+  <defs><path id="a" d="M-78 -84L-88 -228C-50 -212 56 -212 92 -228L82 -82Z"/><clipPath id="c"><use href="#a"/></clipPath></defs>
+  <use href="#a" fill="#4d5482"/>
+  <g clip-path="url(#c)" stroke="none">
+    <path d="M50 -240H110V-60H56Z" fill="#363b61"/><path d="M-72 -214L-52 -208L-46 -84L-64 -84Z" fill="#7a82b5"/>
+    <path d="M-100 -132C-40 -120 50 -120 110 -132V-80H-100Z" fill="#ed5a4a"/>
+  </g>
+  <path d="M-82 -131C-40 -121 48 -121 86 -131"/>
+  <use href="#a"/>
+  <ellipse cx="2" cy="-229" rx="90" ry="18" fill="#5f679c"/>
+  <path d="M-80 -92C-104 -98 -128 -100 -133 -90C-138 -70 -70 -56 2 -56C76 -56 142 -70 137 -90C132 -100 108 -98 84 -90C40 -102 -36 -104 -80 -92Z" fill="#4d5482"/>
+  <path d="M-116 -84C-92 -74 -60 -69 -26 -68" stroke="#7a82b5" stroke-width="7"/>
+</svg>

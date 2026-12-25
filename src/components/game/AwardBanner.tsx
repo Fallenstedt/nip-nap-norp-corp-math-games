@@ -1,4 +1,7 @@
+import { Shirt } from "lucide-react";
+import Link from "next/link";
 import { CoinIcon } from "@/components/CoinIcon";
+import { Button } from "@/components/ui/button";
 import { useMinutesLeft, type Award } from "@/lib/coins/use-coins";
 import { coinsFor, formatCoins, formatWait, MIN_RIGHT_ANSWERS } from "@/lib/coins/wallet";
 
@@ -24,13 +27,21 @@ export function AwardBanner({ award: { reward, right, result } }: { award: Award
   }
 
   return (
-    <p className="flex items-center gap-3 rounded-full border-4 border-brand-sunshine bg-white py-2 pr-6 pl-4 text-2xl font-bold shadow-md motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-500 sm:text-3xl">
-      <span aria-hidden className="flex gap-1">
-        {Array.from({ length: coins }, (_, i) => (
-          <CoinIcon key={i} className="text-4xl" />
-        ))}
-      </span>
-      +{formatCoins(coins)}!
-    </p>
+    <div className="flex flex-col items-center gap-2">
+      <p className="flex items-center gap-3 rounded-full border-4 border-brand-sunshine bg-white py-2 pr-6 pl-4 text-2xl font-bold shadow-md motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-500 sm:text-3xl">
+        <span aria-hidden className="flex gap-1">
+          {Array.from({ length: coins }, (_, i) => (
+            <CoinIcon key={i} className="text-4xl" />
+          ))}
+        </span>
+        +{formatCoins(coins)}!
+      </p>
+      <Button asChild variant="link" className="h-11 text-lg font-bold">
+        <Link href="/dress-up">
+          <Shirt aria-hidden className="size-6" strokeWidth={2.5} />
+          Dress up Bill
+        </Link>
+      </Button>
+    </div>
   );
 }
