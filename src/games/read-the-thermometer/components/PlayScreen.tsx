@@ -64,8 +64,8 @@ export function PlayScreen({ onFinish }: PlayScreenProps) {
       }
     >
       <h2 className="text-xl font-bold sm:text-3xl">What temperature is it?</h2>
-      <div className="flex items-center justify-center gap-4 sm:gap-8">
-        <div className="h-[clamp(17rem,46vh,26rem)]">
+      <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-8">
+        <div className="h-[clamp(20rem,62vh,36rem)]">
           <Thermometer temperature={question.temperature} showAnswer={!canAnswer(state)} />
         </div>
         <div className="flex flex-col items-center gap-4">

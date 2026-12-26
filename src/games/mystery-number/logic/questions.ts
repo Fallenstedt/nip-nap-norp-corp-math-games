@@ -11,7 +11,7 @@
  *   multiply  a × b = (a × b)
  *   divide    (a × b) ÷ b = a
  */
-import { LEVELS, QUESTIONS_PER_ROUND } from "./config";
+import { LEVELS, QUESTIONS_PER_ROUND, rangeFor } from "./config";
 import type { LevelId, Operation, Question } from "./types";
 
 /** Returns a number in [0, 1). Injectable so tests can be deterministic. */
@@ -30,7 +30,8 @@ export function generateQuestion(
   level: LevelId,
   random: Random = Math.random,
 ): Question {
-  const { min, max, hiddenSlots } = LEVELS[level];
+  const { hiddenSlots } = LEVELS[level];
+  const { min, max } = rangeFor(operation, level);
   const a = randomInt(min, max, random);
   const b = randomInt(min, max, random);
   const hidden = pick(hiddenSlots, random);

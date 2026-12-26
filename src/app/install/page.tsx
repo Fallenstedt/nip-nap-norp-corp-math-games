@@ -1,8 +1,23 @@
+'use client';
+
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { site } from '@/lib/site';
 import { InstallPrompt } from '@/components/InstallPrompt';
+import { useIsStandalone } from '@/lib/install/use-is-standalone';
 
 export default function InstallPage() {
+  const router = useRouter();
+  const isStandalone = useIsStandalone();
+
+  // Nothing to install once the app is already installed — bounce home.
+  useEffect(() => {
+    if (isStandalone) router.replace('/');
+  }, [isStandalone, router]);
+
+  if (isStandalone) return null;
+
   return (
     <div className="flex flex-col gap-12">
       {/* Hero Section */}
@@ -91,7 +106,7 @@ export default function InstallPage() {
           {/* Android Instructions */}
           <div className="rounded-2xl border-2 border-green-200 bg-green-50 p-6 shadow-md">
             <div className="mb-4 flex items-center gap-3">
-              <span className="text-3xl">🤖</span>
+              <span className="text-3xl">📲</span>
               <h3 className="text-xl font-bold">Android Phone</h3>
             </div>
             <ol className="space-y-2 text-sm text-gray-700">

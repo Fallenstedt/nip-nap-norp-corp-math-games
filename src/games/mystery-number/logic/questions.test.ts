@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LEVEL_ORDER, LEVELS, OPERATION_ORDER } from "./config";
+import { LEVEL_ORDER, LEVELS, OPERATION_ORDER, rangeFor } from "./config";
 import { answerOf, generateQuestion, generateRound, isCorrectAnswer, isValidEquation } from "./questions";
 import type { Question } from "./types";
 
@@ -54,6 +54,22 @@ describe("generateQuestion", () => {
     const lefts = Array.from({ length: 3000 }, () => generateQuestion("multiply", "easy", random).left);
     expect(Math.min(...lefts)).toBe(1);
     expect(Math.max(...lefts)).toBe(10);
+  });
+
+  it("multiply/divide hard uses a smaller range than add/subtract (100 × 100 is too hard to reason about)", () => {
+    expect(rangeFor("multiply", "hard")).toEqual({ min: 1, max: 25 });
+    expect(rangeFor("divide", "hard")).toEqual({ min: 1, max: 25 });
+    // Still harder than medium, and add/subtract/easy/medium are untouched.
+    expect(rangeFor("multiply", "hard").max).toBeGreaterThan(LEVELS.medium.max);
+    expect(rangeFor("add", "hard")).toEqual(LEVELS.hard);
+    expect(rangeFor("multiply", "medium")).toEqual(LEVELS.medium);
+  });
+
+  it("multiply hard never produces a factor past its smaller range", () => {
+    const random = seeded(99);
+    const factors = Array.from({ length: 3000 }, () => generateQuestion("multiply", "hard", random).left);
+    expect(Math.max(...factors)).toBeLessThanOrEqual(25);
+    expect(Math.max(...factors)).toBeGreaterThan(20);
   });
 });
 

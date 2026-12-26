@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from 'react';
 import { Button } from '@/components/ui/button';
 import { useInstallPrompt } from '@/lib/install/use-install-prompt';
+import { useIsStandalone } from '@/lib/install/use-is-standalone';
 import { browserFrom, installMethod, type Browser, type InstallMethod } from '@/lib/install/install-method';
 import { canWebInstall, webInstall, type WebInstallResult } from '@/lib/install/web-install';
 
@@ -14,18 +15,6 @@ function useBrowser(): Browser | null {
     subscribeToNothing,
     () => browserFrom(navigator.userAgent, navigator.maxTouchPoints),
     () => null,
-  );
-}
-
-function useIsStandalone(): boolean {
-  return useSyncExternalStore(
-    (onChange) => {
-      const query = window.matchMedia('(display-mode: standalone)');
-      query.addEventListener('change', onChange);
-      return () => query.removeEventListener('change', onChange);
-    },
-    () => window.matchMedia('(display-mode: standalone)').matches,
-    () => false,
   );
 }
 

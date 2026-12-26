@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS } from "@/components/nav-links";
+import { useVisibleNavLinks } from "@/components/nav-links";
 import { cn } from "@/lib/utils";
 
 /**
@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
  */
 export function MobileNav() {
   const pathname = usePathname();
+  const navLinks = useVisibleNavLinks();
   if (pathname.startsWith("/games/")) return null;
 
   return (
@@ -22,7 +23,7 @@ export function MobileNav() {
       className="sticky bottom-0 z-40 border-t-4 border-brand-sunshine bg-primary pb-[env(safe-area-inset-bottom)] text-primary-foreground sm:hidden"
     >
       <ul className="flex gap-1 p-1.5">
-        {NAV_LINKS.map(({ href, label, icon: Icon }) => {
+        {navLinks.map(({ href, label, icon: Icon }) => {
           const current = pathname === href;
           return (
             <li key={href} className="flex-1">

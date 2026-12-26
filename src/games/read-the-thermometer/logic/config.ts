@@ -18,11 +18,16 @@ export const UNIT = "°F";
 export const MIN_TEMP = 0;
 export const MAX_TEMP = 100;
 
-/** A number is written beside every line that's a multiple of this. */
-export const LABEL_EVERY = 20;
+/**
+ * A number is written beside every line that's a multiple of this. Kept equal
+ * to MAJOR_EVERY so every long tick is labelled — fewer unlabelled lines to
+ * count means less for a kid to track between the nearest number and the red
+ * line.
+ */
+export const LABEL_EVERY = 10;
 
 /** Lines that are a multiple of this are longer (like a ruler). */
 export const MAJOR_EVERY = 10;
 
-/** The coins a round pays. 0–100° with a number only every 20° is as hard as a Level 3. */
+/** The coins a round pays. Reading 0–100° by counting up from the nearest number is still worth a Level 3. */
 export const REWARD: Reward = { id: "read-the-thermometer", difficulty: "hard" };

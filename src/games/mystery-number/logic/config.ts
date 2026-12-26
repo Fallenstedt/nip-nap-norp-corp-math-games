@@ -29,6 +29,22 @@ export const LEVELS: Record<LevelId, LevelConfig> = {
 
 export const LEVEL_ORDER: LevelId[] = ["easy", "medium", "hard"];
 
+/**
+ * Multiply and divide reuse the add/subtract ranges for easy and medium, but
+ * hard's 1–100 (reasonable for addition, e.g. 47 + 68) would let both factors
+ * reach 100, giving products up to 10,000 — way past what a kid can reason
+ * about for × or ÷. Hard caps multiply/divide at a smaller range instead,
+ * still harder than medium's 1–20.
+ */
+const HARD_RANGE_FOR_MULTIPLY_DIVIDE: Pick<LevelConfig, "min" | "max"> = { min: 1, max: 25 };
+
+export function rangeFor(operation: Operation, level: LevelId): Pick<LevelConfig, "min" | "max"> {
+  if (level === "hard" && (operation === "multiply" || operation === "divide")) {
+    return HARD_RANGE_FOR_MULTIPLY_DIVIDE;
+  }
+  return LEVELS[level];
+}
+
 export type OperationConfig = {
   id: Operation;
   label: string;

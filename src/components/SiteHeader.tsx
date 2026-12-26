@@ -1,11 +1,15 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { CoinBalance } from "@/components/CoinBalance";
-import { NAV_LINKS } from "@/components/nav-links";
+import { useVisibleNavLinks } from "@/components/nav-links";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 
 export function SiteHeader() {
+  const navLinks = useVisibleNavLinks();
+
   return (
     <header className="border-b-4 border-brand-sunshine bg-primary text-primary-foreground shadow-md">
       <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-2">
@@ -17,7 +21,7 @@ export function SiteHeader() {
         {/* Phones have these links in MobileNav. */}
         <nav aria-label="Main" className="hidden sm:block">
           <ul className="flex gap-1">
-            {NAV_LINKS.map(({ href, label }) => (
+            {navLinks.map(({ href, label }) => (
               <li key={href}>
                 <Button
                   asChild

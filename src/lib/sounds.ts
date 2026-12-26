@@ -14,11 +14,12 @@ const isBrowser = typeof window !== "undefined";
 
 let winSong: HTMLAudioElement | null = null;
 
-/** Play the "level complete" song from the start. Returns a function that stops it. */
+/** Play the "level complete" song on a loop, from the start. Returns a function that stops it. */
 export function playWinSong(): () => void {
   if (!isBrowser) return () => {};
   winSong ??= new Audio(WIN_SONG_SRC);
   const song = winSong;
+  song.loop = true;
   song.currentTime = 0;
   song.play().catch(() => {
     // Autoplay was blocked or the file failed to load: no music, no problem.
